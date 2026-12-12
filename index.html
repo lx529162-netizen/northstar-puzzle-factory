@@ -336,6 +336,89 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 </section>
 
 <style>
+#ideas{background:var(--deep)}
+.ideas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+.funnel{display:flex;flex-direction:column;gap:10px}
+.frow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+.frow span{color:var(--mut);font-size:15px}
+.fbar{height:44px;border-radius:12px;background:var(--bg2);overflow:hidden}
+.fbar i{display:flex;align-items:center;justify-content:flex-end;height:100%;width:0;padding-right:12px;border-radius:12px;background:var(--k);color:var(--deep);font:600 20px var(--hd);font-style:normal;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+#ideas.in .fbar i{width:var(--w)}
+.ilist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ilist li{background:var(--bg2);border-radius:20px;padding:16px 18px;color:var(--mut)}
+.ilist b{display:block;color:var(--ink);font:600 19px var(--hd);margin-bottom:4px}
+.stat{margin-top:22px;background:var(--c1);color:#1d0b06;border-radius:24px;padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.stat b{font:700 clamp(36px,5vw,52px) var(--hd)}
+.stat p{max-width:46ch;font-weight:600}
+@media(max-width:860px){.ideas{grid-template-columns:minmax(0,1fr)}.frow{grid-template-columns:minmax(0,7em) minmax(0,1fr)}}
+</style>
+<section class="band" id="ideas" data-lv="6" data-name="Ideas, not teams" data-ru="Идеи, а не команды">
+  <div class="wrap">
+    <h2 data-i18n="iH">Looking for the next hit? Test ideas before you build a studio.</h2>
+    <p class="lead" style="margin-top:14px" data-i18n="iLead">New puzzle games rarely pay back, so the hit is found by testing many concepts and dropping most of them. The factory runs that loop for you, through your publisher, without hiring a team for every idea.</p>
+    <div class="stat"><b>1 / 120</b><p data-i18n="iStat">new match-3 games reached $100k in monthly revenue in the first half of 2026.</p></div>
+    <p class="note" style="margin-top:8px" data-i18n="iSrc">Source: AppMagic Casual Games Report H1 2026, via PocketGamer.biz.</p>
+    <div class="ideas">
+      <div>
+        <div class="funnel">
+          <div class="frow"><span data-i18n="f1">Ideas</span><div class="fbar"><i style="--w:100%;--k:var(--c3)">12</i></div></div>
+          <div class="frow"><span data-i18n="f2">Prototypes</span><div class="fbar"><i style="--w:60%;--k:var(--c2)">6</i></div></div>
+          <div class="frow"><span data-i18n="f3">CPI tests</span><div class="fbar"><i style="--w:40%;--k:var(--c4)">4</i></div></div>
+          <div class="frow"><span data-i18n="f4">Retention tests</span><div class="fbar"><i style="--w:22%;--k:#ff9a7a">2</i></div></div>
+          <div class="frow"><span data-i18n="f5">Scale</span><div class="fbar"><i style="--w:12%;--k:var(--c1)">1</i></div></div>
+        </div>
+        <p class="note" style="margin-top:10px" data-i18n="fNote">Example batch, to show the shape of the funnel.</p>
+      </div>
+      <ul class="ilist" data-i18n="iList">
+        <li><b>One pipeline, many concepts</b>Every new idea reuses the same core, level generator and solver, so the second concept costs far less than the first.</li>
+        <li><b>A full test kit per concept</b>A playable prototype, bot-checked levels and gameplay ad videos, ready for your publisher's CPI test.</li>
+        <li><b>Drop fast, keep the learning</b>A concept that fails the test is dropped in days. Its levels, rules and results stay in the factory for the next one.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#ads{background:var(--bg)}
+.ads{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+.adph{width:min(260px,70vw);aspect-ratio:9/17;margin:0 auto;border-radius:36px;background:#041a1d;box-shadow:0 0 0 8px #0e4046,0 30px 60px -20px #000a;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.adph .hook{font:600 20px var(--hd);text-align:center}
+.adph .tubes{min-height:150px;gap:6px;padding:0}
+.adph .tube{width:30px;padding:4px 3px 3px;gap:3px;cursor:default}
+.adph .inst{width:100%;min-height:44px;border-radius:14px;background:var(--c2);color:var(--deep);font:700 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.adph .win{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 30px var(--hd);background:#072529dd;opacity:0;transition:opacity .3s}
+.adph.won .win{opacity:1}
+.acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.acard{background:var(--bg2);border-radius:22px;padding:18px;color:var(--mut)}
+.acard b{display:block;color:var(--ink);font:600 20px var(--hd);margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.facts div{background:var(--deep);border-radius:22px;padding:16px 18px;color:var(--mut)}
+.facts b{display:block;font:600 30px var(--hd);color:var(--c2)}
+@media(max-width:860px){.ads{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ads" data-lv="6" data-name="Ads from the game" data-ru="Реклама из игры">
+  <div class="wrap">
+    <h2 data-i18n="aH">Traffic is where the money goes. Your level is already your ad.</h2>
+    <p class="lead" style="margin-top:14px" data-i18n="aLead">Creatives wear out fast, and ads that don't look like the game bring players who leave on day one. The factory makes ads straight from the real game, so every test round gets fresh, honest creatives.</p>
+    <div class="ads">
+      <div><div class="adph" id="adph" role="img" aria-label="A playable ad that plays itself"><p class="hook" data-i18n="aHook">Can you sort it?</p><div class="tubes" id="adTubes"></div><div class="inst" data-i18n="aInst">Install</div><div class="win" data-i18n="aWin">Level complete!</div></div><p class="note" style="text-align:center;margin-top:12px" data-i18n="aNote">A playable ad built from the level generator on this page.</p></div>
+      <div>
+        <div class="acards" data-i18n="aCards">
+          <div class="acard"><b>Gameplay videos</b>The bot plays a level, and the recording becomes the ad. No fake gameplay.</div>
+          <div class="acard"><b>Playable ads</b>The same level code ships as an HTML5 playable for the ad networks.</div>
+          <div class="acard"><b>Fresh variants every round</b>New levels, colours and hooks for each test, so creatives don't wear out.</div>
+        </div>
+        <div class="facts">
+          <div><b>$1.5–3</b><span data-i18n="fa1">per install for a puzzle game in North America</span></div>
+          <div><b>+63%</b><span data-i18n="fa2">more puzzle creatives in a month, with fewer ads running</span></div>
+        </div>
+        <p class="note" style="margin-top:8px" data-i18n="aSrc">Source: AppGrowing, game UA and creative trends 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 #lv7{height:220vh;background:var(--deep)}
 .kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
 .kcol{background:#041a1d;border-radius:18px;padding:10px;min-height:min(46svh,360px);position:relative}
@@ -388,8 +471,8 @@ footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14p
   <div class="wrap">
     <h2 data-i18n="oH">Level complete. Pick your next one.</h2>
     <div class="offers">
-      <div class="offer" data-i18n="o1"><h3>Prototype factory pilot</h3><div class="big">8 weeks</div><p>to the first prototypes in your publisher's test.</p><ul><li>Discovery: genre, engine, publisher rules</li><li>Factory set up on your stack</li><li>Prototypes with bot-checked levels and gameplay creatives</li><li>Handover or keep it running with us</li></ul></div>
-      <div class="offer" data-i18n="o2"><h3>Level factory for a live game</h3><div class="big">Monthly</div><p>a steady drop of new levels for your LiveOps calendar.</p><ul><li>Every level solved by the bot before delivery</li><li>Difficulty curve shaped to your retention targets</li><li>Event and seasonal level packs</li><li>Volume agreed per month</li></ul></div>
+      <div class="offer" data-i18n="o1"><h3>Prototype factory pilot</h3><div class="big">8 weeks</div><p>to the first prototypes in your publisher's test.</p><ul><li>Test several ideas before you hire a studio</li><li>Discovery: genre, engine, publisher rules</li><li>Factory set up on your stack</li><li>Prototypes with bot-checked levels and gameplay creatives</li><li>Handover or keep it running with us</li></ul></div>
+      <div class="offer" data-i18n="o2"><h3>Level factory for a live game</h3><div class="big">Monthly</div><p>a steady drop of new levels for your LiveOps calendar.</p><ul><li>Every level solved by the bot before delivery</li><li>Difficulty curve shaped to your retention targets</li><li>Event and seasonal level packs</li><li>Volume agreed per month</li></ul></div><div class="offer" data-i18n="o3"><h3>Ads from the game</h3><div class="big">Every round</div><p>gameplay videos and playables for your UA tests.</p><ul><li>Recorded from real levels played by the bot</li><li>HTML5 playables from the same level code</li><li>New variants for every test round</li><li>Packs per prototype or per month</li></ul></div>
     </div>
     <div class="final"><div><p class="lead" data-i18n="fLead">15 minutes is enough to see if the factory fits your studio.</p><p class="note" style="margin-top:6px">Telegram @AleksZau_PM · aliaksei.zauyalau@gmail.com · +48 500 529 162</p></div><div class="cta"><a class="btn" href="https://t.me/AleksZau_PM" target="_blank" rel="noopener" data-i18n="ctaTg">Book a call on Telegram</a><button class="btn alt" id="copyMail" data-i18n="copy">Copy email</button></div></div>
   </div>
@@ -415,8 +498,14 @@ mH:'Запусти мини-фабрику уровней прямо в брау
 kH:'Сеньоры. Предсказуемые сроки.',kLead:'Каждый пилот идёт по открытой доске потока. На каждой карточке прогноз по реальному времени цикла, поэтому вы знаете, когда первый билд дойдёт до паблишера, а не просто что он «в работе».',kNote:'Пример доски пилота.',k1:'Discovery',k2:'Сборка',k3:'Проверка',k4:'Готово',
 tH:'Команда сеньоров с опытом 15+ лет в разработке и AI.',r1:'Инженерия',r2:'AI-инженерия',r3:'Delivery и продукт',y15:'15+ лет',y10:'10 лет',p1:'В продакшн-разработке. Отвечает за архитектуру фабрики, стандарты игрового кода и сборку.',p2:'В Python, из них два года выпускает AI-продукты. Отвечает за агентов, решатель и evals.',p3:'Выпуска IT-продуктов, из них пять в iGaming. 30+ проектов от начала до конца, e-commerce Чёрная пятница на $8M за три дня.',bench:'За основной командой — инженеры, которые уже выпускали продукты вместе с нами. Команда растёт вместе с вашим роадмапом.',
 oH:'Уровень пройден. Выбирайте следующий.',
-o1:'<h3>Пилот фабрики прототипов</h3><div class="big">8 недель</div><p>до первых прототипов в тесте у вашего паблишера.</p><ul><li>Discovery: жанр, движок, правила паблишера</li><li>Фабрика на вашем стеке</li><li>Прототипы с уровнями, проверенными ботом, и креативами из геймплея</li><li>Передаём вам или ведём дальше сами</li></ul>',
+o1:'<h3>Пилот фабрики прототипов</h3><div class="big">8 недель</div><p>до первых прототипов в тесте у вашего паблишера.</p><ul><li>Проверьте несколько идей до найма студии</li><li>Discovery: жанр, движок, правила паблишера</li><li>Фабрика на вашем стеке</li><li>Прототипы с уровнями, проверенными ботом, и креативами из геймплея</li><li>Передаём вам или ведём дальше сами</li></ul>',
 o2:'<h3>Фабрика уровней для живой игры</h3><div class="big">Помесячно</div><p>стабильный поток новых уровней под ваш LiveOps-календарь.</p><ul><li>Каждый уровень решён ботом до сдачи</li><li>Кривая сложности под ваши цели по удержанию</li><li>Паки уровней под ивенты и сезоны</li><li>Объём согласуем на месяц</li></ul>',
+iH:'Ищете следующий хит? Проверяйте идеи, а не собирайте студию.',iLead:'Новые пазлы редко окупаются, поэтому хит находят, проверяя много концептов и отбрасывая большинство. Фабрика ведёт этот цикл через вашего паблишера, без найма команды под каждую идею.',iStat:'новых match-3 игр дошли до $100 тыс. выручки в месяц в первом полугодии 2026 года.',iSrc:'Источник: AppMagic Casual Games Report H1 2026, по данным PocketGamer.biz.',f1:'Идеи',f2:'Прототипы',f3:'CPI-тесты',f4:'Тесты удержания',f5:'Масштаб',fNote:'Пример партии, чтобы показать форму воронки.',
+iList:'<li><b>Один конвейер, много концептов</b>Каждая новая идея использует то же ядро, генератор уровней и решатель, поэтому второй концепт стоит намного дешевле первого.</li><li><b>Полный набор для теста</b>Играбельный прототип, уровни, проверенные ботом, и рекламные видео из геймплея, готовые к CPI-тесту у паблишера.</li><li><b>Быстро бросаем, опыт оставляем</b>Концепт, который не прошёл тест, закрывается за дни. Его уровни, правила и результаты остаются в фабрике для следующего.</li>',
+aH:'Деньги уходят на трафик. Ваш уровень — уже готовая реклама.',aLead:'Креативы быстро выгорают, а реклама, непохожая на игру, приводит игроков, которые уходят в первый же день. Фабрика делает рекламу прямо из настоящей игры, и каждый раунд тестов получает свежие и честные креативы.',aHook:'Сможешь разложить?',aInst:'Установить',aWin:'Уровень пройден!',aNote:'Playable-реклама из генератора уровней с этой страницы.',
+aCards:'<div class="acard"><b>Видео из геймплея</b>Бот проходит уровень, запись становится рекламой. Никакого фейкового геймплея.</div><div class="acard"><b>Playable-реклама</b>Тот же код уровня уходит в рекламные сети как HTML5 playable.</div><div class="acard"><b>Свежие варианты каждый раунд</b>Новые уровни, цвета и хуки на каждый тест, чтобы креативы не выгорали.</div>',
+fa1:'за установку пазла в Северной Америке',fa2:'больше креативов в пазлах за месяц при меньшем числе объявлений',aSrc:'Источник: AppGrowing, тренды UA и креативов в играх 2026.',
+o3:'<h3>Реклама из игры</h3><div class="big">Каждый раунд</div><p>видео из геймплея и playable-реклама для ваших UA-тестов.</p><ul><li>Записаны с настоящих уровней, которые прошёл бот</li><li>HTML5 playable из того же кода уровня</li><li>Новые варианты на каждый раунд тестов</li><li>Пакеты на прототип или помесячно</li></ul>',
 ctaTg:'Договориться о созвоне в Telegram',fLead:'15 минут хватит, чтобы понять, подходит ли фабрика вашей студии.',copy:'Скопировать почту',foot:'Этот сайт, включая решатель пазла, сделан с AI-агентами.'};
 const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>{EN[el.dataset.i18n]=el.innerHTML});
 let lang='en';try{lang=localStorage.getItem('ns-lang')||(navigator.language||'').slice(0,2)==='ru'&&'ru'||'en'}catch(_){}
@@ -540,6 +629,12 @@ document.getElementById('runBtn').addEventListener('click',()=>{if(running)retur
   set('sGen',i);set('sOk',ok.length);set('sNo',no);setTimeout(tick,220)};
  tick()});
 
+/* ideas funnel + playable ad */
+const ideasEl=document.getElementById('ideas'),adph=document.getElementById('adph'),adTubes=document.getElementById('adTubes');
+const ar=rng(77);let adBusy=false,adOn=false;
+function adLoop(){if(!adOn){adBusy=false;return}adBusy=true;const lv=goodLevel(ar);let t=lv.t,k=0;adph.classList.remove('won');adTubes.innerHTML=tubesHTML(t,CAP);
+ const step=()=>{if(!adOn){adBusy=false;return}if(k>=lv.s.path.length){adph.classList.add('won');setTimeout(adLoop,1600);return}t=apply(t,lv.s.path[k++]);adTubes.innerHTML=tubesHTML(t,CAP);setTimeout(step,420)};setTimeout(step,700)}
+function viewChecks(){const vh=innerHeight,r=ideasEl.getBoundingClientRect();if(r.top<vh*.8)ideasEl.classList.add('in');const a=adph.getBoundingClientRect();adOn=a.top<vh&&a.bottom>0;if(adOn&&!adBusy)adLoop()}
 /* 7. kanban */
 const CARDS=[['Spec and rules','Спецификация и правила',2,'#ff5b3a'],['Level generator','Генератор уровней',4,'#ffd23f'],['Solver tuning','Настройка решателя',5,'#49c6ff'],['Publisher SDK','SDK паблишера',6,'#ff7ac6'],['First test build','Первый тестовый билд',8,'#ffd23f']];
 const kcols=[...document.querySelectorAll('#kb .kcol')];
@@ -561,7 +656,7 @@ document.getElementById('lgRu').addEventListener('click',()=>setLang('ru'));
 
 /* scroll loop + hud */
 let ticking=false;
-function frame(){ticking=false;pins.forEach(el=>{const f=R[el.dataset.scene];if(f)f(prog(el))});let c=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.45)c=s}hudN.textContent=c.dataset.lv;hudT.textContent=lang==='ru'?c.dataset.ru:c.dataset.name;hudB.style.width=(c.dataset.lv/8*100)+'%'}
+function frame(){ticking=false;pins.forEach(el=>{const f=R[el.dataset.scene];if(f)f(prog(el))});viewChecks();let c=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.45)c=s}hudN.textContent=c.dataset.lv;hudT.textContent=lang==='ru'?c.dataset.ru:c.dataset.name;hudB.style.width=(c.dataset.lv/8*100)+'%'}
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{fit();onScroll()});
 const ro=new ResizeObserver(onScroll);ro.observe(wall);
