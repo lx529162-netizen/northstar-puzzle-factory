@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar puzzle factory</title>
+<meta name="claude:search" content="Scroll-driven landing page, in English and Russian, for an AI factory that builds levels and prototypes for mobile puzzle studios. Visitors play a ball-sort level, race a solver bot, flip through a hand-drawn sketchbook of AI pitfalls, guess which level is harder and run a small level-factory simulator in the browser. Deep teal page with bright puzzle-ball colours, in the style of a product launch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b3338;--bg2:#0e4046;--deep:#072529;--ink:#f3f0e6;--mut:#b9cfcc;--line:rgba(243,240,230,.14);--c1:#ff5b3a;--c2:#ffd23f;--c3:#49c6ff;--c4:#ff7ac6;--hd:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;--hand:Caveat,"Comic Sans MS",cursive}
+html[lang=ru]{--hd:Nunito,"Arial Rounded MT Bold",system-ui,sans-serif}
+html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3{font-weight:800}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px)}
+p{margin:0}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;color:var(--deep);background:var(--c2)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:rgba(7,37,41,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font:700 20px var(--hd);display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),var(--c1);box-shadow:10px 0 0 -3px var(--c2)}
+.hud{font:600 14px Inter,sans-serif;color:var(--mut);display:flex;align-items:center;gap:10px}
+.hud b{color:var(--ink)}
+.hud .bar{width:90px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.hud .bar span{display:block;height:100%;width:12.5%;background:var(--c2);transition:width .3s}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:var(--deep);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+@media(max-width:760px){.hud .bar,.top .btn{display:none}.hud{font-size:13px}}
+@media(max-width:420px){.hud .nm{display:none}}
+</style>
+<nav class="top">
+  <a class="logo" href="#lv1"><i></i>Northstar</a>
+  <div class="hud" aria-live="polite"><span><span data-i18n="lvl">Level</span> <b id="hudN">1</b> / 8<span class="nm"> · <span id="hudT">Play it</span></span></span><div class="bar"><span id="hudB"></span></div></div>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language"><button id="lgEn" aria-pressed="true">EN</button><button id="lgRu" aria-pressed="false">RU</button></div>
+    <a class="btn" href="#lv8" data-i18n="navCta">Book a call</a>
+  </div>
+</nav>
+
+<style>
+#lv1{background:linear-gradient(180deg,var(--deep),var(--bg));}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100svh - 64px)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);letter-spacing:-.01em}
+.hero .lead{margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.board{background:var(--bg2);border-radius:32px;padding:clamp(18px,3vw,32px);box-shadow:0 40px 80px -30px #0009,inset 0 1px 0 #fff2}
+.pill{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;background:#ffd23f22;color:var(--c2);font-size:13px;font-weight:600}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.board-h h3{font-size:24px}
+.score{display:flex;gap:18px;font-weight:600}
+.score span{color:var(--mut);font-weight:500}
+.tubes{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,18px);min-height:250px;padding:12px 0}
+.tube{width:clamp(46px,7vw,64px);padding:8px 6px 6px;border-radius:0 0 32px 32px;background:linear-gradient(90deg,#ffffff14,#ffffff2e 30%,#ffffff10 70%);box-shadow:inset 0 0 0 2px #ffffff40;display:flex;flex-direction:column-reverse;gap:5px;cursor:pointer;transition:transform .18s;border:0;align-items:center}
+.tube.sel{transform:translateY(-14px);box-shadow:inset 0 0 0 3px var(--c2)}
+.tube.done{box-shadow:inset 0 0 0 3px var(--c2)}
+.ball{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset -4px -6px 0 #0003,inset 4px 4px 0 #fff5}
+.slot{width:100%;aspect-ratio:1}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.msg{text-align:center;min-height:3.2em;margin-top:12px;font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
+</style>
+<section class="band" id="lv1" data-lv="1" data-name="Play it" data-ru="Сыграй">
+  <div class="wrap hero">
+    <div>
+      <h1 data-i18n="h1">Mechanics take a week. Levels take years.</h1>
+      <p class="lead" data-i18n="heroLead">Northstar builds an AI factory for mobile puzzle studios. It turns ideas into prototypes and keeps live games fed with levels that are checked by a solver before any player sees them.</p>
+      <div class="cta"><a class="btn" href="#lv8" data-i18n="cta15">Book a 15-minute call</a><a class="btn alt" href="#lv5" data-i18n="howBtn">See how it works</a></div>
+    </div>
+    <div class="board">
+      <p class="pill" data-i18n="livePill">Live solver running in your browser</p>
+      <div class="board-h"><h3 data-i18n="boardH">Sort the balls. Then race the bot.</h3><div class="score"><div><span data-i18n="you">You</span> <b id="youM">0</b></div><div><span data-i18n="bot">Bot</span> <b id="botM">–</b></div></div></div>
+      <div class="tubes" id="hero"></div>
+      <div class="ctrl"><button class="btn" id="botBtn" data-i18n="botBtn">Let the bot solve it</button><button class="btn alt" id="resetBtn" data-i18n="reset">Reset</button></div>
+      <p class="msg" id="heroMsg"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.pin{position:relative}
+.stage{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden;padding:0 max(5vw,16px)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center;width:100%;max-width:1240px;margin:0 auto}
+.two ol,.two ul{padding-left:20px;margin:18px 0 0;color:var(--mut)}
+.two li{margin:6px 0}
+.two li b{color:var(--ink)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:24px}}
+.pin.nofit{height:auto!important}.pin.nofit .stage{position:static;height:auto;overflow:visible;display:block;padding:clamp(56px,8vw,96px) max(5vw,16px)}
+#sketch.nofit .sk-single,#sketch.nofit .tabs{display:none}#sketch.nofit .sk-list{display:grid}
+@media (max-width:860px),(max-height:640px){.pin{height:auto!important}.stage{position:static;height:auto;overflow:visible;display:block;padding:clamp(56px,10vw,88px) max(5vw,16px)}.scene3d{height:470px;clip-path:inset(0)}.phone{width:min(170px,44vw)}.wallbox,.chipbox{height:min(70vw,420px)}.kcol{height:300px;min-height:0;overflow:hidden}.prompt{min-height:4.4em}}
+#lv2{height:260vh;background:var(--bg)}
+.scene3d{perspective:1400px;display:flex;justify-content:center;align-items:center;height:min(68svh,560px)}
+.phone{position:relative;width:min(230px,42vw);aspect-ratio:9/19;transform-style:preserve-3d}
+.ly{position:absolute;inset:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 14px Inter,sans-serif;transform-style:preserve-3d}
+.l1{background:#ffffff1a;box-shadow:inset 0 0 0 3px #ffffffaa}
+.l2{background:#ffd23f33;box-shadow:inset 0 0 0 2px var(--c2)}
+.l3{background:#49c6ff26;box-shadow:inset 0 0 0 2px var(--c3)}
+.l4{background:#ff7ac626;box-shadow:inset 0 0 0 2px var(--c4)}
+.l5{background:radial-gradient(circle,#ff5b3a 0,#ff5b3a88 40%,#3a1208 100%);box-shadow:0 0 60px #ff5b3a66}
+.mini{display:flex;gap:6px;align-items:flex-end}
+.mini i{width:16px;height:44px;border-radius:0 0 9px 9px;box-shadow:inset 0 0 0 2px #fff6;display:block;background:linear-gradient(0deg,var(--c1) 0 25%,var(--c3) 25% 50%,var(--c2) 50% 75%,transparent 75%)}
+.code i{display:block;height:6px;border-radius:4px;background:var(--c3);opacity:.8}
+.chip{font:700 13px Inter,sans-serif;background:var(--deep);padding:4px 10px;border-radius:9px}
+</style>
+<section class="pin" id="lv2" data-lv="2" data-name="Inside the game" data-ru="Внутри игры" data-scene="phone">
+  <div class="stage"><div class="two">
+    <div>
+      <h2 data-i18n="phH">Every puzzle game is five layers deep.</h2>
+      <p class="lead" style="margin-top:16px" data-i18n="phLead">Players see the top one. Studios pay for all five. Our work sits at the bottom and feeds the rest.</p>
+      <ol data-i18n="phList">
+        <li><b>Interface and juice.</b> Feedback, animation, safe areas.</li>
+        <li><b>Levels.</b> Hundreds at launch, dozens more every month.</li>
+        <li><b>Game logic.</b> Clean code that can grow past the prototype.</li>
+        <li><b>Monetisation.</b> In-app purchases, ad and attribution SDKs.</li>
+        <li><b>Factory core.</b> The AI pipeline that produces and checks it all.</li>
+      </ol>
+    </div>
+    <div class="scene3d" data-vis><div class="phone" id="phone">
+      <div class="ly l5"><span class="chip" data-i18n="core">Factory core</span></div>
+      <div class="ly l4"><span class="chip">IAP · Ads SDK</span></div>
+      <div class="ly l3"><div class="code" style="width:60%;display:grid;gap:8px"><i style="width:80%"></i><i></i><i style="width:55%"></i><i style="width:70%"></i></div></div>
+      <div class="ly l2"><div class="mini"><i></i><i></i><i></i></div></div>
+      <div class="ly l1"><span class="chip" data-i18n="lvl12">Level 12</span><div class="mini"><i></i><i></i><i></i><i style="background:none"></i></div></div>
+    </div></div>
+  </div></div>
+</section>
+
+<style>
+#lv3{height:260vh;background:var(--deep)}
+.wallbox{position:relative;height:min(64svh,540px);border-radius:28px;overflow:hidden;background:#06201f}
+#wall{width:100%;height:100%;display:block}
+.count{position:absolute;left:16px;bottom:14px;background:#072529e6;padding:8px 14px;border-radius:14px;font:600 15px Inter,sans-serif}
+.count b{font:600 26px var(--hd);color:var(--c2);margin-right:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+</style>
+<section class="pin" id="lv3" data-lv="3" data-name="The level wall" data-ru="Стена уровней" data-scene="wall">
+  <div class="stage"><div class="two">
+    <div>
+      <h2 data-i18n="wH">A live puzzle game eats 40–80 new levels a month.</h2>
+      <p class="lead" style="margin-top:16px" data-i18n="wLead">Every month, for years. Level designers still make most of them by hand, because generated levels used to come out unbeatable, too easy or dull.</p>
+      <div class="legend"><span style="--k:var(--c1)" data-i18n="lgBad">Can't be beaten</span><span style="--k:#7c8a88" data-i18n="lgDull">Too easy or dull</span></div>
+      <p class="note" style="margin-top:14px" data-i18n="wSrc">Levels per month and the history of procedural generation: Room 8 Studio on tile-puzzle level design, Game Developer.</p>
+    </div>
+    <div class="wallbox" data-vis><canvas id="wall" aria-label="A wall of puzzle levels zooming out from one level to ten thousand"></canvas><div class="count"><b id="wallN">1</b><span data-i18n="inView">levels in view</span></div></div>
+  </div></div>
+</section>
+
+<style>
+#lv4{height:320vh;background:var(--bg)}
+.split-wrap{width:100%;max-width:1240px;margin:0 auto}
+.split-wrap h2{max-width:22ch}
+.prompt{margin:14px 0 0;max-width:560px;background:#041a1d;border-radius:14px;padding:10px 14px;font-size:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.prompt i{display:inline-block;width:2px;height:1.1em;background:var(--c3);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.weeks{display:flex;align-items:center;gap:12px;margin:14px 0 12px}
+.weeks .track{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.weeks .track span{display:block;height:100%;width:0;background:var(--c2)}
+.weeks b{font:600 20px var(--hd);min-width:100px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px)}
+.col{background:var(--bg2);border-radius:24px;padding:clamp(14px,2vw,24px)}
+.col h3{font-size:22px;margin-bottom:10px}
+.col.bad{background:#2a1a17}
+.ev{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .25s;font-size:15px}
+.ev.on{opacity:1}
+.ev small{color:var(--mut);min-width:48px;font-weight:600}
+.ev i{font-style:normal;font-weight:700;width:18px}
+.bad .ev.x i{color:var(--c1)}.good .ev i{color:var(--c2)}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.ev{font-size:13px;padding:4px 0}.col h3{font-size:18px;margin-bottom:4px}.split-wrap h2{font-size:26px}.prompt{font-size:14px;padding:6px 10px}}
+</style>
+<section class="pin" id="lv4" data-lv="4" data-name="Week six" data-ru="Шестая неделя" data-scene="split">
+  <div class="stage"><div class="split-wrap">
+    <h2 data-i18n="sH">Your team already uses AI. Here is week six without a factory.</h2>
+    <p class="prompt"><span id="typed"></span><i></i></p>
+    <div class="weeks"><b id="wk">Week 1</b><div class="track"><span id="wkBar"></span></div></div>
+    <div class="split">
+      <div class="col bad"><h3 data-i18n="sBad">Studio + AI chats</h3><div id="evBad"></div></div>
+      <div class="col good"><h3 data-i18n="sGood">Studio + Northstar factory</h3><div id="evGood"></div></div>
+    </div>
+    <p class="note" style="margin-top:10px" data-i18n="sNote">An illustration of where AI pipelines usually break, not a client case.</p>
+  </div></div>
+</section>
+
+<style>
+#sketch{height:460vh;background:#f6f2e7;color:#1b1b1b;background-image:radial-gradient(#1b1b1b22 1px,transparent 1px);background-size:22px 22px}
+#sketch .stage{align-items:center}
+.sk{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,4vw,56px);align-items:center}
+.sk-top{grid-column:1/-1}
+.sk-top .hand{font:700 26px var(--hand);color:#d6362a;display:inline-block;transform:rotate(-2deg)}
+.sk-top h2{color:#1b1b1b;font-size:clamp(28px,3.8vw,46px);max-width:26ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tabs button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #1b1b1b33;background:#fffc;color:#333;font:600 13px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#1b1b1b;color:#fff;border-color:#1b1b1b}
+.paper{background:#fff;border:2.5px solid #1b1b1b;border-radius:18px;box-shadow:8px 8px 0 #1b1b1b1f;padding:18px;display:flex;flex-direction:column;gap:8px}
+.paper svg{width:100%;height:auto;max-height:min(34svh,260px)}
+.paper .dl{fill:none;stroke:#1b1b1b;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.paper .rs{fill:none;stroke:#d6362a;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.redn{font:700 clamp(22px,2.6vw,30px)/1.1 var(--hand);color:#d6362a;opacity:0;transition:opacity .25s;min-height:1.2em}
+.tnum{font:700 22px var(--hand);color:#d6362a}
+.tinfo h3{font-size:clamp(26px,3vw,38px);color:#1b1b1b;margin:4px 0 10px}
+.tinfo p{color:#3b3b3b;font-size:16px}
+.fix{margin-top:16px;background:#fff6c9;border:2.5px solid #1b1b1b;border-radius:14px;padding:14px 16px;box-shadow:5px 5px 0 #1b1b1b1f;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.fix.on{opacity:1;transform:none}
+.fix b{display:block;font:700 22px var(--hand);color:#1b1b1b}
+.sk-single{display:contents}
+.sk-list{display:none;grid-column:1/-1;gap:36px}
+.tcard{display:flex;flex-direction:column;gap:10px}
+.tcard h3{font-size:24px;color:#1b1b1b}
+.tcard>p{color:#3b3b3b}
+@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr);gap:16px}.sk-top h2{font-size:26px}}
+@media (max-width:860px),(max-height:640px){#sketch{height:auto}.sk-single,.tabs{display:none}.sk-list{display:grid}}
+</style>
+<section class="pin" id="sketch" data-lv="4" data-name="AI traps" data-ru="Ловушки AI" data-scene="sketch">
+  <div class="stage"><div class="sk">
+    <div class="sk-top"><span class="hand" data-i18n="skHand">sketchbook: where AI pipelines break</span><h2 data-i18n="skH">You know puzzles better than we do. Here is where AI lets even experts down.</h2><div class="tabs" id="tabs"></div></div>
+    <div class="sk-single"><div class="paper"><svg id="skSvg" viewBox="0 0 360 200" aria-hidden="true"></svg><p class="redn" id="redn"></p></div>
+    <div class="tinfo"><span class="tnum" id="tnum">1 / 6</span><h3 id="tTitle"></h3><p id="tDesc"></p><div class="fix" id="fix"><b data-i18n="fixLbl">How the factory handles it</b><span id="tFix"></span></div></div></div>
+    <div class="sk-list" id="skList"></div>
+  </div></div>
+</section>
+
+<style>
+#lv5{height:360vh;background:var(--deep)}
+.chipbox{height:min(62svh,520px);border-radius:28px;background:#041a1d;overflow:hidden}
+#core{width:100%;height:100%;display:block}
+.nodes{list-style:none;padding:0!important;margin:16px 0 0}
+.nodes li{padding:9px 12px;border-radius:14px;transition:background .25s,opacity .25s;opacity:.45}
+.nodes li.on{background:var(--bg2);opacity:1}
+.nodes b{display:block;color:var(--ink);font:600 18px var(--hd)}
+.trace{stroke:#ff5b3a55;stroke-width:3;fill:none;stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media(max-width:860px){.nodes li{padding:8px 10px}.nodes b{font-size:16px}.nodes li span{font-size:14px}}
+</style>
+<section class="pin" id="lv5" data-lv="5" data-name="Inside the factory" data-ru="Внутри фабрики" data-scene="core">
+  <div class="stage"><div class="two">
+    <div>
+      <h2 data-i18n="cH">Not a wrapper around a chat.</h2>
+      <p class="lead" style="margin-top:12px" data-i18n="cLead">How the factory is designed, node by node.</p>
+      <ul class="nodes" id="nodeList" data-i18n="cList">
+        <li><b>Spec before code</b><span>An agent grills the idea and writes rules that must never break: every level beatable, no double charge on a purchase.</span></li>
+        <li><b>One ledger, clean context</b><span>Tasks live in one log, not twenty chats. Each agent starts fresh and leaves a trail for the next.</span></li>
+        <li><b>Level solver</b><span>A solver plays every level, proves it can be won and scores how hard it is.</span></li>
+        <li><b>Zero-trust acceptance</b><span>The model that wrote the code never approves it. A critic from another model family, tests and a device agent check it.</span></li>
+        <li><b>Learns from every catch</b><span>Each bug a human catches becomes a new rule, kept honest by evals.</span></li>
+      </ul>
+    </div>
+    <div class="chipbox" data-vis><svg id="core" viewBox="0 0 1000 620" role="img" aria-label="Factory core diagram with five nodes connected by traces"><g id="cam"></g></svg></div>
+  </div></div>
+</section>
+
+<style>
+#guess{background:var(--deep)}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,32px);margin-top:28px}
+.gcard{background:var(--bg2);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.gcard .tubes{min-height:160px;gap:8px}
+.gcard .tube{width:clamp(30px,5vw,44px);cursor:default;gap:4px}
+.gcard .btn{width:100%}
+.gstat{min-height:48px;text-align:center;color:var(--mut);font-size:15px}
+.gstat b{color:var(--ink)}
+.gcard.win{box-shadow:inset 0 0 0 3px var(--c2)}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:640px){.gwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="guess" data-lv="5" data-name="Inside the factory" data-ru="Внутри фабрики">
+  <div class="wrap">
+    <h2 data-i18n="gH">Which level is harder? Trust your eye, then ask the solver.</h2>
+    <p class="lead" style="margin-top:14px" data-i18n="gLead">Experienced designers misjudge difficulty all the time. The solver doesn't guess: it counts the shortest win and how many positions it had to search.</p>
+    <div class="gwrap">
+      <div class="gcard" id="gA"><div class="tubes"></div><button class="btn alt" data-pick="0" data-i18n="harder">This one is harder</button><p class="gstat"></p></div>
+      <div class="gcard" id="gB"><div class="tubes"></div><button class="btn alt" data-pick="1" data-i18n="harder">This one is harder</button><p class="gstat"></p></div>
+    </div>
+    <div class="grow"><p id="gScore" class="lead"></p><button class="btn" id="gNext" data-i18n="newPair">New pair</button></div>
+  </div>
+</section>
+
+<style>
+#lv6{background:var(--bg)}
+.sim{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px);margin-top:28px}
+.panel{background:var(--bg2);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.panel label{font-weight:600;display:block;margin-bottom:6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--deep);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c2);color:var(--deep)}
+.belt{position:relative;height:96px;border-radius:20px;background:repeating-linear-gradient(90deg,#062023 0 22px,#0a2d31 22px 44px);overflow:hidden;animation:belt 1s linear infinite paused}
+.belt.run{animation-play-state:running}
+@keyframes belt{to{background-position:44px 0}}
+.belt .lv{position:absolute;top:18px;width:60px;height:60px;border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font:600 14px Inter,sans-serif;transition:left 2.4s linear,background .3s;box-shadow:inset 0 0 0 2px #fff3}
+.belt .lv.ok{box-shadow:inset 0 0 0 3px var(--c2)}
+.belt .lv.no{background:#5a1d12;box-shadow:inset 0 0 0 3px var(--c1)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--deep);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.stats .note{line-height:1.25;min-height:2.5em}
+.stats b{display:block;font:600 30px var(--hd)}
+.stats .r b{color:var(--c1)}.stats .g b{color:var(--c2)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:180px;background:var(--deep);border-radius:20px;padding:14px}
+.chart i{flex:1;background:var(--c3);border-radius:4px 4px 0 0;min-height:4px;transition:height .4s}
+.why{font-size:14px;color:var(--mut);min-height:3.2em}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:minmax(0,1fr);gap:8px}.stats div{flex-direction:row;align-items:center}.stats .note{min-height:0;font-size:15px}.stats b{font-size:26px}}
+</style>
+<section class="band" id="lv6" data-lv="6" data-name="Run the factory" data-ru="Запусти фабрику">
+  <div class="wrap">
+    <h2 data-i18n="mH">Run a tiny level factory in your browser.</h2>
+    <p class="lead" style="margin-top:14px" data-i18n="mLead">Pick a batch size and a difficulty curve. A real generator builds ball-sort levels, a real solver plays each one, and the factory throws out what fails.</p>
+    <div class="sim">
+      <div class="panel">
+        <div><label id="nL" data-i18n="nL">Levels to generate</label><div class="seg" role="group" aria-labelledby="nL" id="nSeg"><button aria-pressed="true" data-v="12">12</button><button aria-pressed="false" data-v="24">24</button><button aria-pressed="false" data-v="48">48</button></div></div>
+        <div><label id="cL" data-i18n="cL">Difficulty curve</label><div class="seg" role="group" aria-labelledby="cL" id="cSeg"><button aria-pressed="true" data-v="saw" data-i18n="cvSaw">Saw: hard, easy, harder</button><button aria-pressed="false" data-v="ramp" data-i18n="cvRamp">Ramp</button><button aria-pressed="false" data-v="flat" data-i18n="cvFlat">Flat</button></div></div>
+        <button class="btn" id="runBtn" data-i18n="run">Run the factory</button>
+        <p class="note" data-i18n="mNote">Simplified ball-sort rules. Production pipelines are built per game, genre and engine.</p>
+      </div>
+      <div class="panel">
+        <div class="belt" id="belt" aria-hidden="true"></div>
+        <p class="why" id="why"></p>
+        <div class="stats"><div><span class="note" data-i18n="stGen">Generated</span><b id="sGen">0</b></div><div class="g"><span class="note" data-i18n="stOk">Passed the solver</span><b id="sOk">0</b></div><div class="r"><span class="note" data-i18n="stNo">Rejected</span><b id="sNo">0</b></div></div>
+        <div><label data-i18n="chartL">Difficulty of the shipped batch, in play order</label><div class="chart" id="chart"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#lv7{height:220vh;background:var(--deep)}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+.kcol{background:#041a1d;border-radius:18px;padding:10px;min-height:min(46svh,360px);position:relative}
+.kcol h3{font:600 15px Inter,sans-serif;color:var(--mut);margin-bottom:8px}
+.kcard{background:var(--bg2);border-radius:12px;padding:8px 10px;font-size:14px;margin-bottom:8px;box-shadow:inset 3px 0 0 var(--k)}
+.kcard small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:700px){.kcard{font-size:13px;padding:6px}.kcard small{display:none}.kcol{min-height:220px}}
+</style>
+<section class="pin" id="lv7" data-lv="7" data-name="The team" data-ru="Команда" data-scene="kanban">
+  <div class="stage"><div class="two">
+    <div>
+      <h2 data-i18n="kH">Senior people. Predictable dates.</h2>
+      <p class="lead" style="margin-top:16px" data-i18n="kLead">Every pilot runs on a visible flow board. Each card carries a forecast from real cycle times, so you know when the first build reaches your publisher, not just that it is "in progress".</p>
+      <p class="note" style="margin-top:12px" data-i18n="kNote">Example pilot board.</p>
+    </div>
+    <div class="kb" id="kb" data-vis><div class="kcol"><h3 data-i18n="k1">Discovery</h3></div><div class="kcol"><h3 data-i18n="k2">Build</h3></div><div class="kcol"><h3 data-i18n="k3">Verify</h3></div><div class="kcol"><h3 data-i18n="k4">Shipped</h3></div></div>
+  </div></div>
+</section>
+
+<style>
+#team{background:var(--deep);padding-top:0}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.person{background:var(--bg2);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.person .role{color:var(--c2);font-weight:600}
+.person h3{font-size:28px}
+.person p{color:var(--mut)}
+.bench{margin-top:16px;background:var(--c2);color:var(--deep);border-radius:28px;padding:22px 26px;font:600 20px var(--hd)}
+</style>
+<section class="band" id="team" data-lv="7" data-name="The team" data-ru="Команда">
+  <div class="wrap">
+    <h2 style="max-width:24ch;margin-bottom:24px" data-i18n="tH">A senior team with 15+ years in software and AI.</h2>
+    <p class="bench" data-i18n="bench">Behind the core team: engineers who have shipped products with us before. The team grows when your roadmap does.</p>
+  </div>
+</section>
+
+<style>
+#lv8{background:var(--c1);color:#1d0b06}
+#lv8 .lead,#lv8 .note{color:#3d1308}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:28px}
+.offer{background:#fff3ee;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.offer h3{font-size:30px}
+.offer .big{font:600 44px var(--hd);color:var(--c1)}
+.offer ul{margin:0;padding-left:20px}
+.final{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.final .btn{background:#1d0b06;color:#fff3ee}
+.final .btn.alt{background:transparent;color:#1d0b06;box-shadow:inset 0 0 0 2px #1d0b0655}
+footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" id="lv8" data-lv="8" data-name="Level complete" data-ru="Уровень пройден">
+  <div class="wrap">
+    <h2 data-i18n="oH">Level complete. Pick your next one.</h2>
+    <div class="offers">
+      <div class="offer" data-i18n="o1"><h3>Prototype factory pilot</h3><div class="big">8 weeks</div><p>to the first prototypes in your publisher's test.</p><ul><li>Discovery: genre, engine, publisher rules</li><li>Factory set up on your stack</li><li>Prototypes with bot-checked levels and gameplay creatives</li><li>Handover or keep it running with us</li></ul></div>
+      <div class="offer" data-i18n="o2"><h3>Level factory for a live game</h3><div class="big">Monthly</div><p>a steady drop of new levels for your LiveOps calendar.</p><ul><li>Every level solved by the bot before delivery</li><li>Difficulty curve shaped to your retention targets</li><li>Event and seasonal level packs</li><li>Volume agreed per month</li></ul></div>
+    </div>
+    <div class="final"><div><p class="lead" data-i18n="fLead">15 minutes is enough to see if the factory fits your studio.</p><p class="note" style="margin-top:6px">aliaksei.zauyalau@gmail.com · +48 500 529 162</p></div><div class="cta"><a class="btn" href="mailto:aliaksei.zauyalau@gmail.com?subject=Puzzle%20factory%20call" data-i18n="cta15">Book a 15-minute call</a><button class="btn alt" id="copyMail" data-i18n="copy">Copy email</button></div></div>
+  </div>
+</section>
+<footer><span>© 2026 Northstar</span><span data-i18n="foot">This page, including the puzzle solver, was built with AI agents.</span></footer>
+
+<script>
+{
+const RU={
+lvl:'Уровень',navCta:'Созвониться',h1:'Механика — это неделя. Уровни — это годы.',
+heroLead:'Northstar строит AI-фабрику для мобильных пазл-студий. Она превращает идеи в прототипы и кормит живые игры уровнями, которые решатель проверяет до того, как их увидит игрок.',
+cta15:'Созвониться на 15 минут',howBtn:'Как это работает',livePill:'Решатель работает прямо в браузере',boardH:'Разложи шарики. Потом обгони бота.',you:'Ты',bot:'Бот',botBtn:'Пусть решит бот',reset:'Сначала',
+phH:'В каждой пазл-игре пять слоёв.',phLead:'Игрок видит верхний. Студия платит за все пять. Мы работаем в самом нижнем, и он кормит остальные.',
+phList:'<li><b>Интерфейс и «сочность».</b> Отклик, анимации, безопасные зоны экрана.</li><li><b>Уровни.</b> Сотни на старте и десятки каждый месяц.</li><li><b>Игровая логика.</b> Чистый код, который переживёт прототип.</li><li><b>Монетизация.</b> Покупки, рекламные SDK и атрибуция.</li><li><b>Ядро фабрики.</b> AI-конвейер, который всё это производит и проверяет.</li>',
+core:'Ядро фабрики',lvl12:'Уровень 12',
+wH:'Живой пазл съедает 40–80 новых уровней в месяц.',wLead:'Каждый месяц, годами. Дизайнеры до сих пор делают их в основном руками, потому что сгенерированные уровни выходили непроходимыми, слишком лёгкими или скучными.',lgBad:'Нельзя пройти',lgDull:'Слишком легко или скучно',wSrc:'Уровни в месяц и история процедурной генерации: Room 8 Studio о дизайне уровней тайл-пазлов, Game Developer.',inView:'уровней в кадре',
+sH:'Ваша команда уже работает с AI. Вот шестая неделя без фабрики.',sBad:'Студия + AI-чаты',sGood:'Студия + фабрика Northstar',sNote:'Иллюстрация того, где обычно ломаются AI-пайплайны, а не кейс клиента.',
+skHand:'блокнот: где ломаются AI-пайплайны',skH:'Вы знаете пазлы лучше нас. Вот где AI подводит даже экспертов.',fixLbl:'Как с этим справляется фабрика',
+cH:'Не обёртка над чатом.',cLead:'Как устроена фабрика, узел за узлом.',
+cList:'<li><b>Сначала спецификация</b><span>Агент прожаривает идею вопросами и записывает правила, которые нельзя ломать: каждый уровень проходим, покупка не списывается дважды.</span></li><li><b>Один журнал, чистый контекст</b><span>Задачи живут в одном журнале, а не в двадцати чатах. Каждый агент начинает с чистого листа и оставляет след следующему.</span></li><li><b>Решатель уровней</b><span>Решатель проходит каждый уровень, доказывает, что его можно выиграть, и оценивает сложность.</span></li><li><b>Приёмка без доверия</b><span>Модель, которая написала код, никогда его не принимает. Проверяют критик из другой модели, тесты и агент на устройстве.</span></li><li><b>Учится на каждой ошибке</b><span>Каждый баг, который поймал человек, становится новым правилом, а evals следят, чтобы оно работало.</span></li>',
+gH:'Какой уровень сложнее? Доверься глазу, потом спроси решатель.',gLead:'Опытные дизайнеры постоянно ошибаются в оценке сложности. Решатель не гадает: он считает самую короткую победу и сколько позиций пришлось перебрать.',harder:'Этот сложнее',newPair:'Новая пара',
+mH:'Запусти мини-фабрику уровней прямо в браузере.',mLead:'Выбери размер партии и кривую сложности. Настоящий генератор строит уровни ball-sort, настоящий решатель проходит каждый, а фабрика выбрасывает брак.',nL:'Сколько уровней сгенерировать',cL:'Кривая сложности',cvSaw:'Пила: трудно, легко, труднее',cvRamp:'Плавный рост',cvFlat:'Ровная',run:'Запустить фабрику',mNote:'Упрощённые правила ball-sort. Боевые пайплайны собираются под игру, жанр и движок.',stGen:'Сгенерировано',stOk:'Прошли решатель',stNo:'Отбраковано',chartL:'Сложность готовой партии в порядке игры',
+kH:'Сеньоры. Предсказуемые сроки.',kLead:'Каждый пилот идёт по открытой доске потока. На каждой карточке прогноз по реальному времени цикла, поэтому вы знаете, когда первый билд дойдёт до паблишера, а не просто что он «в работе».',kNote:'Пример доски пилота.',k1:'Discovery',k2:'Сборка',k3:'Проверка',k4:'Готово',
+tH:'Команда сеньоров с опытом 15+ лет в разработке и AI.',r1:'Инженерия',r2:'AI-инженерия',r3:'Delivery и продукт',y15:'15+ лет',y10:'10 лет',p1:'В продакшн-разработке. Отвечает за архитектуру фабрики, стандарты игрового кода и сборку.',p2:'В Python, из них два года выпускает AI-продукты. Отвечает за агентов, решатель и evals.',p3:'Выпуска IT-продуктов, из них пять в iGaming. 30+ проектов от начала до конца, e-commerce Чёрная пятница на $8M за три дня.',bench:'За основной командой — инженеры, которые уже выпускали продукты вместе с нами. Команда растёт вместе с вашим роадмапом.',
+oH:'Уровень пройден. Выбирайте следующий.',
+o1:'<h3>Пилот фабрики прототипов</h3><div class="big">8 недель</div><p>до первых прототипов в тесте у вашего паблишера.</p><ul><li>Discovery: жанр, движок, правила паблишера</li><li>Фабрика на вашем стеке</li><li>Прототипы с уровнями, проверенными ботом, и креативами из геймплея</li><li>Передаём вам или ведём дальше сами</li></ul>',
+o2:'<h3>Фабрика уровней для живой игры</h3><div class="big">Помесячно</div><p>стабильный поток новых уровней под ваш LiveOps-календарь.</p><ul><li>Каждый уровень решён ботом до сдачи</li><li>Кривая сложности под ваши цели по удержанию</li><li>Паки уровней под ивенты и сезоны</li><li>Объём согласуем на месяц</li></ul>',
+fLead:'15 минут хватит, чтобы понять, подходит ли фабрика вашей студии.',copy:'Скопировать почту',foot:'Этот сайт, включая решатель пазла, сделан с AI-агентами.'};
+const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>{EN[el.dataset.i18n]=el.innerHTML});
+let lang='en';try{lang=localStorage.getItem('ns-lang')||(navigator.language||'').slice(0,2)==='ru'&&'ru'||'en'}catch(_){}
+const L=(en,ru)=>lang==='ru'?ru:en;
+
+const COL=['#ff5b3a','#ffd23f','#49c6ff','#ff7ac6'];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const fmt=n=>n.toLocaleString(lang==='ru'?'ru-RU':'en-US');
+
+/* puzzle core */
+function gen(r,colors,cap,empty){const b=[];for(let c=0;c<colors;c++)for(let k=0;k<cap;k++)b.push(c);for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}const t=[];for(let c=0;c<colors;c++)t.push(b.slice(c*cap,c*cap+cap));for(let e=0;e<empty;e++)t.push([]);return t}
+const key=t=>t.map(x=>x.join('')).sort().join('|');
+const isDone=(x,cap)=>x.length===cap&&x.every(v=>v===x[0]);
+const solved=(t,cap)=>t.every(x=>!x.length||isDone(x,cap));
+function legal(t,cap,a,b){const A=t[a],B=t[b];if(a===b||!A.length||B.length>=cap)return false;const top=A[A.length-1];if(B.length&&B[B.length-1]!==top)return false;return true}
+function moves(t,cap){const r=[];for(let a=0;a<t.length;a++){const A=t[a];if(!A.length||isDone(A,cap))continue;const top=A[A.length-1];const mono=A.every(v=>v===top);let emptyTried=false;for(let b=0;b<t.length;b++){if(!legal(t,cap,a,b))continue;if(!t[b].length){if(mono||emptyTried)continue;emptyTried=true}r.push([a,b])}}return r}
+const apply=(t,[a,b])=>{const n=t.map(x=>x.slice());n[b].push(n[a].pop());return n};
+function solve(t,cap,limit=40000){const nodes=[{s:t,p:-1,m:null}],seen=new Set([key(t)]);let h=0;while(h<nodes.length){const cur=nodes[h];if(solved(cur.s,cap)){const path=[];let i=h;while(nodes[i].p>=0){path.push(nodes[i].m);i=nodes[i].p}return{path:path.reverse(),searched:nodes.length}}for(const m of moves(cur.s,cap)){const n=apply(cur.s,m),k=key(n);if(!seen.has(k)){seen.add(k);nodes.push({s:n,p:h,m});if(nodes.length>limit)return{fail:'budget'}}}h++}return{fail:'unsolvable'}}
+const score=r=>r.path.length+Math.log2(r.searched);
+function tubesHTML(t,cap,sel=-1){return t.map((x,i)=>`<button class="tube${i===sel?' sel':''}${isDone(x,cap)?' done':''}" data-i="${i}" aria-label="Tube ${i+1}">${x.map(c=>`<span class="ball" style="background:${COL[c]}"></span>`).join('')}${'<span class="slot"></span>'.repeat(cap-x.length)}</button>`).join('')}
+
+/* 1. hero game */
+const CAP=4;let start,cur,sel=-1,you=0,busy=false,heroState='idle',botInfo=null;
+{const r=rng(11);for(let g=0;g<200;g++){const t=gen(r,3,CAP,2);if(solved(t,CAP))continue;const s=solve(t,CAP);if(s.path&&s.path.length>=9&&s.path.length<=14){start=t;break}}if(!start)start=gen(rng(3),3,CAP,2)}
+const heroEl=document.getElementById('hero'),msg=document.getElementById('heroMsg');
+function heroMsg(){msg.textContent=heroState==='won'?L(`Solved in ${you} moves. Now see how the bot does it.`,`Решено за ${you} ходов. Теперь посмотри, как это делает бот.`):heroState==='bot'?L(`Bot found the shortest win: ${botInfo.path.length} moves, after searching ${fmt(botInfo.searched)} positions.`,`Бот нашёл самую короткую победу: ${botInfo.path.length} ходов, перебрав ${fmt(botInfo.searched)} позиций.`):L('Tap a tube, then tap where the top ball should go.','Нажми на колбу, потом туда, куда переложить верхний шарик.')}
+function drawHero(){heroEl.innerHTML=tubesHTML(cur,CAP,sel);document.getElementById('youM').textContent=you}
+function resetHero(){cur=start.map(x=>x.slice());sel=-1;you=0;busy=false;heroState='idle';document.getElementById('botM').textContent='–';heroMsg();drawHero()}
+heroEl.addEventListener('click',e=>{const b=e.target.closest('.tube');if(!b||busy)return;const i=+b.dataset.i;if(sel<0){if(cur[i].length)sel=i}else if(sel===i){sel=-1}else if(legal(cur,CAP,sel,i)){cur=apply(cur,[sel,i]);you++;sel=-1;if(solved(cur,CAP)){heroState='won';heroMsg()}}else{sel=cur[i].length?i:-1}drawHero()});
+document.getElementById('resetBtn').addEventListener('click',resetHero);
+document.getElementById('botBtn').addEventListener('click',()=>{if(busy)return;const t=start.map(x=>x.slice());const s=solve(t,CAP);if(!s.path)return;busy=true;cur=t;sel=-1;drawHero();botInfo=s;heroState='bot';document.getElementById('botM').textContent=s.path.length;heroMsg();let k=0;const step=()=>{if(k>=s.path.length){busy=false;return}cur=apply(cur,s.path[k++]);drawHero();setTimeout(step,380)};setTimeout(step,500)});
+resetHero();
+
+/* scroll engine */
+const pins=[...document.querySelectorAll('.pin')];
+const R={};
+const flow=matchMedia('(max-width: 860px), (max-height: 640px)');
+const loose=el=>flow.matches||el.classList.contains('nofit');
+function fit(){if(flow.matches)return;pins.forEach(s=>{s.classList.remove('nofit');const st=s.querySelector('.stage'),inner=st.firstElementChild;if(inner.offsetHeight>st.clientHeight-60)s.classList.add('nofit')})}
+function prog(el){const r=el.getBoundingClientRect(),vh=innerHeight;if(loose(el)){const v=el.querySelector('[data-vis]');if(v){const q=v.getBoundingClientRect();return clamp((vh-q.top)/(vh*.5+q.height/2))}return clamp((vh*.9-r.top)/(r.height+vh*.4))}return clamp(-r.top/Math.max(1,r.height-vh+64))}
+
+/* 2. phone */
+const layers=[...document.querySelectorAll('#phone .ly')].reverse();
+R.phone=p=>{const m=loose(document.getElementById('lv2')),a=ease(clamp(m?p/.55:p/.35)),g=ease(clamp(m?(p-.35)/.6:(p-.2)/.55)),gap=g*(m?56:66),rz=m?30:38;layers.forEach((l,i)=>{l.style.transform=`translateY(${(2-(4-i))*gap}px) rotateX(${a*58}deg) rotateZ(${-a*rz}deg)`})};
+
+/* 3. wall */
+const wall=document.getElementById('wall'),wctx=wall.getContext('2d'),wallN=document.getElementById('wallN');
+const N=100,hashC=(x,y)=>((x*73856093)^(y*19349663))>>>0;
+R.wall=p=>{const w=wall.clientWidth,h=wall.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;if(wall.width!==w*d||wall.height!==h*d){wall.width=w*d;wall.height=h*d}wctx.setTransform(d,0,0,d,0,0);wctx.fillStyle='#06201f';wctx.fillRect(0,0,w,h);
+ const big=Math.max(w,h)*0.62,small=Math.max(w,h)/N,cell=big*Math.pow(small/big,ease(p));const x0=w/2-N/2*cell,y0=h/2-N/2*cell;
+ const i0=Math.max(0,Math.floor(-x0/cell)),i1=Math.min(N,Math.ceil((w-x0)/cell)),j0=Math.max(0,Math.floor(-y0/cell)),j1=Math.min(N,Math.ceil((h-y0)/cell));
+ const flag=clamp((p-.65)/.25),gap=Math.max(.5,cell*.08);
+ for(let i=i0;i<i1;i++)for(let j=j0;j<j1;j++){const hc=hashC(i,j),x=x0+i*cell,y=y0+j*cell,s=cell-gap;let c='#0e4046';if(flag>0&&hc%29===0)c='#ff5b3a';else if(flag>0&&hc%23===0)c='#7c8a88';wctx.fillStyle=c;wctx.fillRect(x,y,s,s);
+  if(cell>26){const tw=s/5;for(let k=0;k<3;k++){const tx=x+tw*(.6+k*1.5),ty=y+s*.2,th=s*.62;wctx.fillStyle='#ffffff22';wctx.fillRect(tx,ty,tw,th);for(let q=0;q<3;q++){wctx.fillStyle=COL[(hc>>(k*3+q))%3];wctx.beginPath();wctx.arc(tx+tw/2,ty+th-tw*(q+.6),tw*.42,0,7);wctx.fill()}}}}
+ wallN.textContent=fmt(Math.min(N*N,Math.max(1,Math.round((Math.min(w,N*cell)/cell)*(Math.min(h,N*cell)/cell)))))};
+
+/* 4. split */
+const BAD=[[1,'✓','Prototype running in two days','Прототип работает через два дня'],[2,'✓','120 levels generated in an afternoon','120 уровней сгенерированы за вечер'],[3,'✗','Level 14 cannot be beaten. Players get stuck and leave','Уровень 14 нельзя пройти. Игроки застревают и уходят'],[3,'✗','Art style drifts from level to level','Арт «плывёт» от уровня к уровню'],[4,'✗','An agent overwrote the main scene','Агент перезаписал главную сцену'],[5,'✗','Model update: same prompt, different output','Обновилась модель: тот же промпт, другой результат'],[5,'✗','The token bill keeps climbing','Счёт за токены растёт'],[6,'✗','The test passed. The code has to be rewritten','Тест прошёл, а код придётся переписать']];
+const GOOD=[[1,'✓','Spec and rules locked: every level beatable, one style guide','Спецификация и правила: каждый уровень проходим, один стиль-гайд'],[2,'✓','Levels generated, each one solved by the bot','Уровни сгенерированы, каждый решён ботом'],[3,'✓','A critic model rejects a broken change before the build','Модель-критик отклоняет сломанное изменение до билда'],[4,'✓','Every agent works from one task ledger with clean context','Каждый агент работает из одного журнала задач с чистым контекстом'],[5,'✓','Outputs tested after model updates, spend capped per task','Результаты проверяются после обновлений модели, бюджет ограничен на задачу'],[6,'✓','Build checked on device, ready for the publisher test','Билд проверен на устройстве и готов к тесту у паблишера']];
+const typed=document.getElementById('typed'),wk=document.getElementById('wk'),wkBar=document.getElementById('wkBar');let evs=[],lastSplit=0;
+function drawEv(){const h=a=>a.map(([w,m,en,ru])=>`<div class="ev ${m==='✗'?'x':''}" data-w="${w}"><small>${L('Wk','Нед.')} ${w}</small><i>${m}</i><span>${L(en,ru)}</span></div>`).join('');document.getElementById('evBad').innerHTML=h(BAD);document.getElementById('evGood').innerHTML=h(GOOD);evs=[...document.querySelectorAll('#lv4 .ev')]}
+R.split=p=>{lastSplit=p;const P=L('Make 100 sort levels and ship the game','Сделай 100 уровней sort-пазла и выпусти игру');typed.textContent=P.slice(0,Math.max(1,Math.round(P.length*clamp(p/.15))));const w=1+clamp(p/.9)*5;wk.textContent=L('Week ','Неделя ')+Math.floor(w);wkBar.style.width=(clamp(p/.9)*100)+'%';evs.forEach(e=>e.classList.toggle('on',+e.dataset.w<=w))};
+
+/* 4b. sketchbook */
+const TR=[
+{t:['Unbeatable levels','Непроходимые уровни'],d:['Generators happily output boards with no way out. A player who gets stuck on one of them often never comes back.','Генераторы спокойно выдают расклады без выхода. Игрок, который застрял на таком уровне, часто больше не возвращается.'],n:['✗ Stuck on level 14. Uninstalled.','✗ Застрял на 14-м. Удалил игру.'],f:['A solver plays every level before release and throws out anything it cannot win.','Решатель проходит каждый уровень до релиза и выбрасывает всё, что нельзя выиграть.'],
+ s:'<path class="dl" pathLength="1" d="M60 30 v120 a22 22 0 0 0 44 0 v-120"/><path class="dl" pathLength="1" d="M158 30 v120 a22 22 0 0 0 44 0 v-120"/><path class="dl" pathLength="1" d="M256 30 v120 a22 22 0 0 0 44 0 v-120"/><circle cx="82" cy="146" r="13" fill="#ff5b3a"/><circle cx="82" cy="114" r="13" fill="#49c6ff"/><circle cx="82" cy="82" r="13" fill="#ffd23f"/><circle cx="180" cy="146" r="13" fill="#ffd23f"/><circle cx="180" cy="114" r="13" fill="#ff5b3a"/><circle cx="180" cy="82" r="13" fill="#49c6ff"/><circle cx="278" cy="146" r="13" fill="#49c6ff"/><circle cx="278" cy="114" r="13" fill="#ffd23f"/><circle cx="278" cy="82" r="13" fill="#ff5b3a"/><path class="rs" pathLength="1" d="M40 25 L320 180 M320 25 L40 180"/>'},
+{t:['A flat difficulty curve','Плоская кривая сложности'],d:['Without a difficulty score every level feels the same. No tension, no relief, and players drift away.','Без оценки сложности все уровни ощущаются одинаково. Нет напряжения и передышки, и игроки уходят.'],n:['✗ Same level, 200 times.','✗ Один и тот же уровень 200 раз.'],f:['Every level gets a difficulty score, and the batch is ordered as a saw: hard, easy, harder.','Каждый уровень получает оценку сложности, а партия выстраивается пилой: трудно, легко, труднее.'],
+ s:'<path class="dl" pathLength="1" d="M30 170 H335 M30 170 V25"/><path class="dl" pathLength="1" d="M40 105 C90 100 130 108 180 103 S270 100 325 104"/><path class="rs" pathLength="1" d="M55 60 L310 150 M310 60 L55 150"/>'},
+{t:['Rotting backlog, "all green" reports','Гниющий бэклог и «всё зелёное»'],d:['Agents spread across twenty chats lose context, leave half-done tasks and report success while they overwrite working scenes.','Агенты в двадцати чатах теряют контекст, бросают задачи на полпути и рапортуют об успехе, пока перезаписывают рабочие сцены.'],n:['✗ An agent overwrote the main scene at 3 a.m.','✗ Агент перезаписал главную сцену в 3 часа ночи.'],f:['One task ledger, and every agent starts with a clean context and leaves a trail.','Один журнал задач, каждый агент стартует с чистым контекстом и оставляет след.'],
+ s:'<path class="dl" pathLength="1" d="M35 30 h90 v55 h-90 z"/><path class="dl" pathLength="1" d="M150 55 h90 v55 h-90 z"/><path class="dl" pathLength="1" d="M240 25 h90 v55 h-90 z"/><path class="dl" pathLength="1" d="M80 85 C90 165 270 165 285 80 C230 130 120 130 190 115 C160 150 110 140 120 100"/><path class="rs" pathLength="1" d="M50 170 L315 30"/>'},
+{t:['The model grades its own work','Модель сама себя принимает'],d:['When the same model writes the code and the tests, its bugs get a green tick.','Когда одна и та же модель пишет и код, и тесты, её баги получают зелёную галочку.'],n:['✗ Approved its own broken build.','✗ Сама одобрила свой сломанный билд.'],f:['A critic from another model family, tests that are themselves tested, and an agent that taps through the build on a device.','Критик из другой модели, тесты, которые сами проверены, и агент, который прокликивает билд на устройстве.'],
+ s:'<path class="dl" pathLength="1" d="M115 40 h130 a12 12 0 0 1 12 12 v86 a12 12 0 0 1 -12 12 h-130 a12 12 0 0 1 -12 -12 v-86 a12 12 0 0 1 12 -12 z"/><circle cx="155" cy="85" r="9" fill="#1b1b1b"/><circle cx="205" cy="85" r="9" fill="#1b1b1b"/><path class="dl" pathLength="1" d="M150 120 Q180 135 210 120"/><path class="dl" pathLength="1" d="M275 80 L292 100 L325 55"/><path class="rs" pathLength="1" d="M262 50 L335 112 M335 50 L262 112"/>'},
+{t:['Drifting art, cluttered screens','Плывущий арт и шумные экраны'],d:['Each generation looks slightly different, and models hedge by adding extra buttons and text. Puzzle players notice both.','Каждая генерация выглядит чуть по-другому, а модели перестраховываются лишними кнопками и текстом. Игроки замечают и то, и другое.'],n:['✗ Three styles on one screen.','✗ Три стиля на одном экране.'],f:['A locked style guide inside the pipeline, and a person who signs off on look and feel.','Зафиксированный стиль-гайд внутри конвейера и человек, который утверждает внешний вид и ощущения.'],
+ s:'<circle class="dl" pathLength="1" cx="85" cy="100" r="34"/><path class="dl" pathLength="1" d="M180 60 L218 132 H142 Z"/><path class="dl" pathLength="1" d="M248 68 h64 v64 h-64 z" stroke-dasharray="1"/><path class="rs" pathLength="1" d="M45 45 L320 160"/>'},
+{t:['Token burn and model drift','Счёт за токены и дрейф моделей'],d:['Agents stuck in a loop burn the budget overnight, and a quiet model update breaks prompts that worked yesterday.','Агенты в бесконечном цикле сжигают бюджет за ночь, а тихое обновление модели ломает промпты, которые вчера работали.'],n:['✗ A loop running all night.','✗ Цикл, который крутился всю ночь.'],f:['Spend caps per task, pinned model versions, cheaper models for routine work and automatic checks on every output.','Лимиты расходов на задачу, зафиксированные версии моделей, дешёвые модели для рутины и автопроверка каждого результата.'],
+ s:'<path class="dl" pathLength="1" d="M180 40 A60 60 0 1 1 120 100"/><path class="dl" pathLength="1" d="M108 86 L120 102 L136 90"/><text x="150" y="115" font-family="Fredoka, sans-serif" font-size="40" font-weight="700" fill="#1b1b1b">$$$</text><path class="rs" pathLength="1" d="M95 40 L270 165"/>'}];
+const tabs=document.getElementById('tabs'),skSvg=document.getElementById('skSvg'),redn=document.getElementById('redn'),fix=document.getElementById('fix');let trap=-1,skTarget=null;
+function drawTabs(){tabs.innerHTML=TR.map((x,i)=>`<button aria-pressed="${i===trap}" data-t="${i}">${i+1}. ${L(x.t[0],x.t[1])}</button>`).join('')}
+function setTrap(i){trap=i;const x=TR[i];skSvg.innerHTML=x.s;document.getElementById('tnum').textContent=`${i+1} / ${TR.length}`;document.getElementById('tTitle').textContent=L(x.t[0],x.t[1]);document.getElementById('tDesc').textContent=L(x.d[0],x.d[1]);redn.textContent=L(x.n[0],x.n[1]);document.getElementById('tFix').textContent=L(x.f[0],x.f[1]);tabs.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+function beats(t,svg=skSvg,rn=redn,fx=fix){svg.querySelectorAll('.dl').forEach(l=>l.style.strokeDashoffset=1-clamp(t/.45));svg.querySelectorAll('.rs').forEach(l=>l.style.strokeDashoffset=1-clamp((t-.45)/.2));rn.style.opacity=t>.6?1:0;fx.classList.toggle('on',t>.72)}
+const skList=document.getElementById('skList');
+function drawList(){skList.innerHTML=TR.map((x,i)=>`<div class="tcard"><span class="tnum">${i+1} / ${TR.length}</span><h3>${L(x.t[0],x.t[1])}</h3><div class="paper"><svg viewBox="0 0 360 200" aria-hidden="true">${x.s}</svg><p class="redn">${L(x.n[0],x.n[1])}</p></div><p>${L(x.d[0],x.d[1])}</p><div class="fix"><b>${L(EN.fixLbl,RU.fixLbl)}</b>${L(x.f[0],x.f[1])}</div></div>`).join('')}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.t,sec=document.getElementById('sketch');const span=sec.offsetHeight-innerHeight+64;scrollTo({top:sec.offsetTop-64+span*((i+.82)/TR.length),behavior:'smooth'})});
+R.sketch=p=>{if(loose(document.getElementById('sketch'))){const vh=innerHeight;skList.querySelectorAll('.tcard').forEach(c=>{const r=c.getBoundingClientRect();beats(clamp((vh*.85-r.top)/(vh*.55)),c.querySelector('svg'),c.querySelector('.redn'),c.querySelector('.fix'))});return}const f=clamp(p,0,.9999)*TR.length,i=Math.floor(f);if(i!==trap)setTrap(i);beats(f-i)};
+
+/* 5. core */
+const NODES=[[200,170],[520,120],[830,190],[330,440],[700,460]];
+const NODE_T=[['Spec','Спека'],['Ledger','Журнал'],['Solver','Решатель'],['Zero-trust','Без доверия'],['Learning','Обучение']];
+const cam=document.getElementById('cam');
+function drawCore(){cam.innerHTML=`<rect x="40" y="40" width="920" height="540" rx="40" fill="#072529" stroke="#ffffff22" stroke-width="2"/>`+[[0,1],[1,2],[2,4],[4,3],[3,0],[1,3],[2,3]].map(([a,b])=>`<path class="trace" d="M${NODES[a][0]} ${NODES[a][1]} L${NODES[b][0]} ${NODES[b][1]}"/>`).join('')+NODES.map(([x,y],i)=>`<g class="nd"><circle cx="${x}" cy="${y}" r="70" fill="${COL[i%4]}22" stroke="${COL[i%4]}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="12" fill="${COL[i%4]}"/><text x="${x}" y="${y+40}" text-anchor="middle" fill="#f3f0e6" font-family="Fredoka, sans-serif" font-size="26" font-weight="600">${L(NODE_T[i][0],NODE_T[i][1])}</text></g>`).join('')}
+R.core=p=>{let x=500,y=310,z=1,act=-1;if(p>.06&&p<.94){const t=clamp((p-.06)/.88)*4,a=Math.floor(t),b=Math.min(4,a+1),f=ease(t-a);x=NODES[a][0]+(NODES[b][0]-NODES[a][0])*f;y=NODES[a][1]+(NODES[b][1]-NODES[a][1])*f;z=1+1.3*Math.min(1,Math.min(p-.06,.94-p)*12);act=Math.round(t)}cam.setAttribute('transform',`translate(500 310) scale(${z}) translate(${-x} ${-y})`);document.querySelectorAll('#nodeList li').forEach((l,i)=>l.classList.toggle('on',act<0||i===act));cam.querySelectorAll('.nd').forEach((n,i)=>n.style.opacity=act<0||i===act?1:.35)};
+
+/* guess game */
+const gr=rng(Date.now()%100000);let pair=[],gYou=0,gAll=0,answered=false;
+function goodLevel(r){for(let g=0;g<80;g++){const t=gen(r,3,CAP,2);if(solved(t,CAP))continue;const s=solve(t,CAP);if(s.path&&s.path.length>=6)return{t,s,d:score(s)}}return null}
+const hardIdx=()=>pair[0].d>pair[1].d?0:1;
+function drawScore(){document.getElementById('gScore').textContent=L(`Your score: ${gYou} of ${gAll}`,`Твой счёт: ${gYou} из ${gAll}`)}
+function drawStats(){if(!answered)return;const hard=hardIdx();['gA','gB'].forEach((id,i)=>{const s=pair[i].s;document.getElementById(id).querySelector('.gstat').innerHTML=L(`Shortest win <b>${s.path.length} moves</b> · searched <b>${fmt(s.searched)}</b> positions${i===hard?' · <b>harder</b>':''}`,`Самая короткая победа <b>${s.path.length} ходов</b> · перебрано <b>${fmt(s.searched)}</b> позиций${i===hard?' · <b>сложнее</b>':''}`)})}
+function newPair(){let a,b;do{a=goodLevel(gr);b=goodLevel(gr)}while(!a||!b||Math.abs(a.d-b.d)<1.5);pair=[a,b];answered=false;['gA','gB'].forEach((id,i)=>{const el=document.getElementById(id);el.classList.remove('win');el.querySelector('.tubes').innerHTML=tubesHTML(pair[i].t,CAP);el.querySelector('.gstat').textContent='';el.querySelector('button').disabled=false})}
+document.querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>{if(answered)return;answered=true;gAll++;const hard=hardIdx();if(+btn.dataset.pick===hard)gYou++;['gA','gB'].forEach((id,i)=>{const el=document.getElementById(id);el.classList.toggle('win',i===hard);el.querySelector('button').disabled=true});drawStats();drawScore()}));
+document.getElementById('gNext').addEventListener('click',newPair);
+newPair();
+
+/* 6. simulator */
+const seg=id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});return()=>el.querySelector('[aria-pressed=true]').dataset.v};
+const getN=seg('nSeg'),getC=seg('cSeg');
+const belt=document.getElementById('belt'),why=document.getElementById('why'),chart=document.getElementById('chart');let running=false,whyState={k:'idle'};
+const REASON={solvedAlready:['already solved','уже решён'],dup:['duplicate','дубликат'],budget:['not proven within the search budget','не доказан в пределах бюджета поиска'],unsolvable:['cannot be beaten','нельзя пройти'],easy:['too easy','слишком лёгкий']};
+function drawWhy(){const s=whyState;why.textContent=s.k==='idle'?L('Press Run to start the belt.','Нажми «Запустить», чтобы пошла лента.'):s.k==='no'?L(`Level ${s.i} rejected: ${REASON[s.r][0]}.`,`Уровень ${s.i} отбракован: ${REASON[s.r][1]}.`):s.k==='ok'?L(`Level ${s.i} passed: shortest win ${s.m} moves.`,`Уровень ${s.i} прошёл: самая короткая победа ${s.m} ходов.`):s.curve==='flat'?L(`Shipped ${s.n} levels of almost the same difficulty. This is what dull feels like.`,`Отгружено ${s.n} уровней почти одинаковой сложности. Вот так выглядит скука.`):L(`Shipped ${s.n} levels, ordered as a ${s.curve==='saw'?'saw: a few harder levels, then a breather':'steady ramp'}.`,`Отгружено ${s.n} уровней, выстроены ${s.curve==='saw'?'пилой: несколько посложнее, потом передышка':'плавным ростом'}.`)}
+function shape(ok,curve){const s=ok.slice().sort((a,b)=>a-b);if(curve==='ramp')return s;if(curve==='flat'){const m=s[Math.floor(s.length/2)];return s.filter(v=>Math.abs(v-m)<2.5)}const out=[];for(let i=0;i<s.length;i+=5){const c=s.slice(i,i+5);out.push(...c.slice(1),c[0])}return out}
+document.getElementById('runBtn').addEventListener('click',()=>{if(running)return;running=true;belt.innerHTML='';belt.classList.add('run');chart.innerHTML='';const n=+getN(),curve=getC(),r=rng(Math.floor(Math.random()*1e6)),seen=new Set(),ok=[];let i=0,no=0;
+ const set=(id,v)=>document.getElementById(id).textContent=v;set('sGen',0);set('sOk',0);set('sNo',0);
+ const tick=()=>{if(i>=n){running=false;belt.classList.remove('run');const sh=shape(ok,curve),mx=Math.max(...sh,1);chart.innerHTML=sh.map(v=>`<i style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('');whyState={k:'done',n:sh.length,curve};drawWhy();return}
+  const four=r()<.35,t=four?gen(r,4,3,2):gen(r,3,CAP,2),cp=four?3:CAP,k=key(t);let res,reason='';
+  if(solved(t,cp))reason='solvedAlready';else if(seen.has(k))reason='dup';else{seen.add(k);res=solve(t,cp,25000);if(!res.path)reason=res.fail;else if(res.path.length<6)reason='easy'}
+  i++;const card=document.createElement('div');card.className='lv '+(reason?'no':'ok');card.textContent='#'+i;card.style.left='-70px';belt.appendChild(card);requestAnimationFrame(()=>requestAnimationFrame(()=>card.style.left=(belt.clientWidth+10)+'px'));setTimeout(()=>card.remove(),2600);
+  if(reason){no++;whyState={k:'no',i,r:reason}}else{ok.push(score(res));whyState={k:'ok',i,m:res.path.length};const mx=Math.max(...ok,1);chart.innerHTML=ok.map(v=>`<i style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('')}drawWhy();
+  set('sGen',i);set('sOk',ok.length);set('sNo',no);setTimeout(tick,220)};
+ tick()});
+
+/* 7. kanban */
+const CARDS=[['Spec and rules','Спецификация и правила',2,'#ff5b3a'],['Level generator','Генератор уровней',4,'#ffd23f'],['Solver tuning','Настройка решателя',5,'#49c6ff'],['Publisher SDK','SDK паблишера',6,'#ff7ac6'],['First test build','Первый тестовый билд',8,'#ffd23f']];
+const kcols=[...document.querySelectorAll('#kb .kcol')];
+const kcards=CARDS.map(c=>{const d=document.createElement('div');d.className='kcard';d.style.setProperty('--k',c[3]);return d});
+function drawCards(){kcards.forEach((d,i)=>{const c=CARDS[i];d.innerHTML=`${L(c[0],c[1])}<small>${L('Forecast: week ','Прогноз: неделя ')}${c[2]}</small>`})}
+let kstate='';
+R.kanban=p=>{const pos=kcards.map((_,i)=>Math.max(0,Math.min(3,Math.floor(p*7.5-i*.9))));const s=pos.join();if(s===kstate)return;kstate=s;kcards.forEach((c,i)=>kcols[pos[i]].appendChild(c))};
+
+document.getElementById('copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('aliaksei.zauyalau@gmail.com');b.textContent=L('Copied','Скопировано')}catch(_){b.textContent='aliaksei.zauyalau@gmail.com'}});
+
+/* language */
+const secs=[...document.querySelectorAll('[data-lv]')],hudN=document.getElementById('hudN'),hudT=document.getElementById('hudT'),hudB=document.getElementById('hudB');
+function setLang(l){lang=l;document.documentElement.lang=l;try{localStorage.setItem('ns-lang',l)}catch(_){}
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=l==='ru'&&RU[k]!==undefined?RU[k]:EN[k]});
+ document.getElementById('lgEn').setAttribute('aria-pressed',l==='en');document.getElementById('lgRu').setAttribute('aria-pressed',l==='ru');
+ heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();if(typeof fit==='function'&&pins)fit();onScroll()}
+document.getElementById('lgEn').addEventListener('click',()=>setLang('en'));
+document.getElementById('lgRu').addEventListener('click',()=>setLang('ru'));
+
+/* scroll loop + hud */
+let ticking=false;
+function frame(){ticking=false;pins.forEach(el=>{const f=R[el.dataset.scene];if(f)f(prog(el))});let c=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.45)c=s}hudN.textContent=c.dataset.lv;hudT.textContent=lang==='ru'?c.dataset.ru:c.dataset.name;hudB.style.width=(c.dataset.lv/8*100)+'%'}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{fit();onScroll()});
+const ro=new ResizeObserver(onScroll);ro.observe(wall);
+setLang(lang);
+fit();frame();
+addEventListener('load',()=>{fit();onScroll()});document.fonts&&document.fonts.ready.then(()=>{fit();onScroll()});
+}
+</script>
+</body>
+</html>
