@@ -60,6 +60,10 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .hero h1{font-size:clamp(40px,6.4vw,84px);letter-spacing:-.01em}
 .hero .lead{margin:22px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+.aud{display:flex;flex-direction:column;gap:8px;margin-top:22px;max-width:46ch}
+.aud a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:#ffffff0d;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.aud a:hover{background:#ffffff1a}
+.aud i{width:10px;height:10px;border-radius:50%;flex:none}
 .board{background:var(--bg2);border-radius:32px;padding:clamp(18px,3vw,32px);box-shadow:0 40px 80px -30px #0009,inset 0 1px 0 #fff2}
 .pill{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;background:#ffd23f22;color:var(--c2);font-size:13px;font-weight:600}
 .board-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -80,8 +84,9 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
   <div class="wrap hero">
     <div>
       <h1 data-i18n="h1">Mechanics take a week. Levels take years.</h1>
-      <p class="lead" data-i18n="heroLead">Northstar builds an AI factory for mobile puzzle studios. It turns ideas into prototypes and keeps live games fed with levels that are checked by a solver before any player sees them.</p>
+      <p class="lead" data-i18n="heroLead">Northstar builds an AI factory for mobile puzzle studios. It turns ideas into prototypes you can test, keeps live games fed with levels a solver has checked, and makes ads from the real game.</p>
       <div class="cta"><a class="btn" href="#lv8" data-i18n="cta15">Book a 15-minute call</a><a class="btn alt" href="#lv5" data-i18n="howBtn">See how it works</a></div>
+      <div class="aud"><a href="#ideas"><i style="background:var(--c3)"></i><span data-i18n="audInv">Investor or publisher: test many ideas before you build a studio</span></a><a href="#lv3"><i style="background:var(--c2)"></i><span data-i18n="audLive">Studio with a live game: levels and ads every month</span></a></div>
     </div>
     <div class="board">
       <p class="pill" data-i18n="livePill">Live solver running in your browser</p>
@@ -387,7 +392,28 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .adph .tube{width:30px;padding:4px 3px 3px;gap:3px;cursor:default}
 .adph .inst{width:100%;min-height:44px;border-radius:14px;background:var(--c2);color:var(--deep);font:700 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
 .adph .win{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 30px var(--hd);background:#072529dd;opacity:0;transition:opacity .3s}
-.adph.won .win{opacity:1}
+.adph.won .win.w,.adph.lost .win.l{opacity:1}
+.adph .win{flex-direction:column;gap:6px;text-align:center;padding:0 16px;pointer-events:none}
+.adph .win.l{color:var(--c1);font-size:26px}.adph .win small{font:600 16px Inter,sans-serif;color:var(--ink)}
+.adph .hook{display:none}.adph[data-m=watch] .hook.hw,.adph[data-m=play] .hook.hp,.adph[data-m=fail] .hook.hf{display:block}
+.adph[data-m=play] .tube{cursor:pointer}
+.adph .k0{background:var(--c1)}.adph .k1{background:var(--c2)}.adph .k2{background:var(--c3)}.adph .k3{background:var(--c4)}
+.adph.sk-nuts{background:#221d17;box-shadow:0 0 0 8px #3a3127,0 30px 60px -20px #000a}
+.adph.sk-nuts .tube{border-radius:6px;background:repeating-linear-gradient(180deg,#ffffff10 0 3px,#ffffff2a 3px 6px);box-shadow:inset 0 0 0 2px #c9b99a66}
+.adph.sk-nuts .ball{border-radius:0;aspect-ratio:1.15;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);box-shadow:inset 0 0 0 5px #0003}
+.adph.sk-nuts .k0{background:#e8833a}.adph.sk-nuts .k1{background:#d9d2c3}.adph.sk-nuts .k2{background:#4fb39a}.adph.sk-nuts .k3{background:#9a7ad8}
+.adph.sk-blocks{background:#120a26;box-shadow:0 0 0 8px #261a4a,0 30px 60px -20px #000a}
+.adph.sk-blocks .tube{border-radius:8px;background:#ffffff08;box-shadow:inset 0 0 0 2px #8b7cff66}
+.adph.sk-blocks .ball{border-radius:5px;box-shadow:0 0 10px currentColor}
+.adph.sk-blocks .k0{background:#ff4fd8;color:#ff4fd8}.adph.sk-blocks .k1{background:#5ff2ff;color:#5ff2ff}.adph.sk-blocks .k2{background:#c8ff4f;color:#c8ff4f}.adph.sk-blocks .k3{background:#ffb84f;color:#ffb84f}
+.adctl{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
+.seg{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:var(--deep)}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c2);color:var(--deep)}
+.seg.sk button[aria-pressed=true]{background:var(--ink)}
+@media(max-width:420px){.seg button{padding:0 11px;font-size:13px}}
+.adph~.note{display:none}.ads[data-m=watch] .note.nw,.ads[data-m=play] .note.np,.ads[data-m=fail] .note.nf{display:block}
+.ua{margin-top:18px;background:var(--c2);color:var(--deep);border-radius:24px;padding:18px 22px;font:600 19px var(--hd);max-width:62ch}
 .acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .acard{background:var(--bg2);border-radius:22px;padding:18px;color:var(--mut)}
 .acard b{display:block;color:var(--ink);font:600 20px var(--hd);margin-bottom:6px}
@@ -400,13 +426,18 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
   <div class="wrap">
     <h2 data-i18n="aH">Traffic is where the money goes. Your level is already your ad.</h2>
     <p class="lead" style="margin-top:14px" data-i18n="aLead">Creatives wear out fast, and ads that don't look like the game bring players who leave on day one. The factory makes ads straight from the real game, so every test round gets fresh, honest creatives.</p>
-    <div class="ads">
-      <div><div class="adph" id="adph" role="img" aria-label="A playable ad that plays itself"><p class="hook" data-i18n="aHook">Can you sort it?</p><div class="tubes" id="adTubes"></div><div class="inst" data-i18n="aInst">Install</div><div class="win" data-i18n="aWin">Level complete!</div></div><p class="note" style="text-align:center;margin-top:12px" data-i18n="aNote">A playable ad built from the level generator on this page.</p></div>
+    <p class="ua" data-i18n="aUA">We don't buy traffic. We feed your UA team and your publisher with honest creatives made from levels the bot has already checked.</p>
+    <div class="ads" id="adsBox" data-m="watch">
+      <div><div class="adph" id="adph" data-m="watch" role="group" aria-label="Ad preview"><p class="hook hw" data-i18n="aHook">Can you sort it?</p><p class="hook hp" data-i18n="aHookP">Your turn. Sort it!</p><p class="hook hf" data-i18n="aHookF">Almost there…</p><div class="tubes" id="adTubes"></div><div class="inst" data-i18n="aInst">Install</div><div class="win w" data-i18n="aWin">Level complete!</div><div class="win l" data-i18n="aLose">No moves left!<small>Can you do better?</small></div></div>
+        <div class="adctl"><div class="seg" id="adMode" role="group" aria-label="Ad type"><button data-m="watch" aria-pressed="true" data-i18n="amW">Video</button><button data-m="play" aria-pressed="false" data-i18n="amP">Playable</button><button data-m="fail" aria-pressed="false" data-i18n="amF">Fail hook</button></div>
+        <div class="seg sk" id="adSkin" role="group" aria-label="Skin"><button data-s="balls" aria-pressed="true" data-i18n="asB">Balls</button><button data-s="nuts" aria-pressed="false" data-i18n="asN">Nuts</button><button data-s="blocks" aria-pressed="false" data-i18n="asK">Neon blocks</button></div></div>
+        <p class="note nw" style="text-align:center;margin-top:12px" data-i18n="aNote">The bot plays a real generated level. The recording becomes the ad.</p><p class="note np" style="text-align:center;margin-top:12px" data-i18n="aNoteP">Tap a tube to move the top ball. The same level code ships as an HTML5 playable.</p><p class="note nf" style="text-align:center;margin-top:12px" data-i18n="aNoteF">The bot follows a real dead-end branch it found in this level. The level itself can be solved.</p></div>
       <div>
         <div class="acards" data-i18n="aCards">
           <div class="acard"><b>Gameplay videos</b>The bot plays a level, and the recording becomes the ad. No fake gameplay.</div>
           <div class="acard"><b>Playable ads</b>The same level code ships as an HTML5 playable for the ad networks.</div>
-          <div class="acard"><b>Fresh variants every round</b>New levels, colours and hooks for each test, so creatives don't wear out.</div>
+          <div class="acard"><b>Fail hooks from dead ends</b>The solver knows every way to get stuck. The bot plays one so the viewer wants to try.</div>
+          <div class="acard"><b>A new skin in one click</b>The same checked level as balls, nuts or neon blocks. Each test round gets a new look.</div>
         </div>
         <div class="facts">
           <div><b>$1.5–3</b><span data-i18n="fa1">per install for a puzzle game in North America</span></div>
@@ -483,7 +514,11 @@ footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14p
 {
 const RU={
 lvl:'Уровень',navCta:'Созвониться',h1:'Механика — это неделя. Уровни — это годы.',
-heroLead:'Northstar строит AI-фабрику для мобильных пазл-студий. Она превращает идеи в прототипы и кормит живые игры уровнями, которые решатель проверяет до того, как их увидит игрок.',
+audInv:'Инвестору или паблишеру: проверить много идей до найма студии',audLive:'Студии с живой игрой: уровни и реклама каждый месяц',
+aLose:'Ходов больше нет!<small>Сможешь лучше?</small>',aHookP:'Твой ход. Разложи!',aHookF:'Почти получилось…',amW:'Видео',amP:'Playable',amF:'Фейл-хук',asB:'Шарики',asN:'Гайки',asK:'Неоновые блоки',
+aNoteP:'Нажмите на колбу, чтобы переложить верхний шарик. Этот же код уровня уходит в рекламные сети как HTML5 playable.',aNoteF:'Бот идёт по настоящей тупиковой ветке, которую нашёл в этом уровне. Сам уровень решаемый.',
+aUA:'Мы не закупаем трафик. Мы даём вашему UA-отделу и паблишеру честные креативы из уровней, которые бот уже проверил.',
+heroLead:'Northstar строит AI-фабрику для мобильных пазл-студий. Она превращает идеи в прототипы для теста, кормит живые игры уровнями, которые проверил решатель, и делает рекламу из настоящей игры.',
 cta15:'Созвониться на 15 минут',howBtn:'Как это работает',livePill:'Решатель работает прямо в браузере',boardH:'Разложи шарики. Потом обгони бота.',you:'Ты',bot:'Бот',botBtn:'Пусть решит бот',reset:'Сначала',
 phH:'В каждой пазл-игре пять слоёв.',phLead:'Игрок видит верхний. Студия платит за все пять. Мы работаем в самом нижнем, и он кормит остальные.',
 phList:'<li><b>Интерфейс и «сочность».</b> Отклик, анимации, безопасные зоны экрана.</li><li><b>Уровни.</b> Сотни на старте и десятки каждый месяц.</li><li><b>Игровая логика.</b> Чистый код, который переживёт прототип.</li><li><b>Монетизация.</b> Покупки, рекламные SDK и атрибуция.</li><li><b>Ядро фабрики.</b> AI-конвейер, который всё это производит и проверяет.</li>',
@@ -502,8 +537,8 @@ o1:'<h3>Пилот фабрики прототипов</h3><div class="big">8 н
 o2:'<h3>Фабрика уровней для живой игры</h3><div class="big">Помесячно</div><p>стабильный поток новых уровней под ваш LiveOps-календарь.</p><ul><li>Каждый уровень решён ботом до сдачи</li><li>Кривая сложности под ваши цели по удержанию</li><li>Паки уровней под ивенты и сезоны</li><li>Объём согласуем на месяц</li></ul>',
 iH:'Ищете следующий хит? Проверяйте идеи, а не собирайте студию.',iLead:'Новые пазлы редко окупаются, поэтому хит находят, проверяя много концептов и отбрасывая большинство. Фабрика ведёт этот цикл через вашего паблишера, без найма команды под каждую идею.',iStat:'новых match-3 игр дошли до $100 тыс. выручки в месяц в первом полугодии 2026 года.',iSrc:'Источник: AppMagic Casual Games Report H1 2026, по данным PocketGamer.biz.',f1:'Идеи',f2:'Прототипы',f3:'CPI-тесты',f4:'Тесты удержания',f5:'Масштаб',fNote:'Пример партии, чтобы показать форму воронки.',
 iList:'<li><b>Один конвейер, много концептов</b>Каждая новая идея использует то же ядро, генератор уровней и решатель, поэтому второй концепт стоит намного дешевле первого.</li><li><b>Полный набор для теста</b>Играбельный прототип, уровни, проверенные ботом, и рекламные видео из геймплея, готовые к CPI-тесту у паблишера.</li><li><b>Быстро бросаем, опыт оставляем</b>Концепт, который не прошёл тест, закрывается за дни. Его уровни, правила и результаты остаются в фабрике для следующего.</li>',
-aH:'Деньги уходят на трафик. Ваш уровень — уже готовая реклама.',aLead:'Креативы быстро выгорают, а реклама, непохожая на игру, приводит игроков, которые уходят в первый же день. Фабрика делает рекламу прямо из настоящей игры, и каждый раунд тестов получает свежие и честные креативы.',aHook:'Сможешь разложить?',aInst:'Установить',aWin:'Уровень пройден!',aNote:'Playable-реклама из генератора уровней с этой страницы.',
-aCards:'<div class="acard"><b>Видео из геймплея</b>Бот проходит уровень, запись становится рекламой. Никакого фейкового геймплея.</div><div class="acard"><b>Playable-реклама</b>Тот же код уровня уходит в рекламные сети как HTML5 playable.</div><div class="acard"><b>Свежие варианты каждый раунд</b>Новые уровни, цвета и хуки на каждый тест, чтобы креативы не выгорали.</div>',
+aH:'Деньги уходят на трафик. Ваш уровень — уже готовая реклама.',aLead:'Креативы быстро выгорают, а реклама, непохожая на игру, приводит игроков, которые уходят в первый же день. Фабрика делает рекламу прямо из настоящей игры, и каждый раунд тестов получает свежие и честные креативы.',aHook:'Сможешь разложить?',aInst:'Установить',aWin:'Уровень пройден!',aNote:'Бот проходит настоящий сгенерированный уровень. Запись становится рекламой.',
+aCards:'<div class="acard"><b>Видео из геймплея</b>Бот проходит уровень, запись становится рекламой. Никакого фейкового геймплея.</div><div class="acard"><b>Playable-реклама</b>Тот же код уровня уходит в рекламные сети как HTML5 playable.</div><div class="acard"><b>Фейл-хуки из тупиков</b>Решатель знает все способы застрять. Бот разыгрывает один из них, и зрителю хочется попробовать самому.</div><div class="acard"><b>Новый скин в один клик</b>Тот же проверенный уровень в виде шариков, гаек или неоновых блоков. Каждый раунд тестов получает новый вид.</div>',
 fa1:'за установку пазла в Северной Америке',fa2:'больше креативов в пазлах за месяц при меньшем числе объявлений',aSrc:'Источник: AppGrowing, тренды UA и креативов в играх 2026.',
 o3:'<h3>Реклама из игры</h3><div class="big">Каждый раунд</div><p>видео из геймплея и playable-реклама для ваших UA-тестов.</p><ul><li>Записаны с настоящих уровней, которые прошёл бот</li><li>HTML5 playable из того же кода уровня</li><li>Новые варианты на каждый раунд тестов</li><li>Пакеты на прототип или помесячно</li></ul>',
 ctaTg:'Договориться о созвоне в Telegram',fLead:'15 минут хватит, чтобы понять, подходит ли фабрика вашей студии.',copy:'Скопировать почту',foot:'Этот сайт, включая решатель пазла, сделан с AI-агентами.'};
@@ -631,10 +666,31 @@ document.getElementById('runBtn').addEventListener('click',()=>{if(running)retur
 
 /* ideas funnel + playable ad */
 const ideasEl=document.getElementById('ideas'),adph=document.getElementById('adph'),adTubes=document.getElementById('adTubes');
-const ar=rng(77);let adBusy=false,adOn=false;
-function adLoop(){if(!adOn){adBusy=false;return}adBusy=true;const lv=goodLevel(ar);let t=lv.t,k=0;adph.classList.remove('won');adTubes.innerHTML=tubesHTML(t,CAP);
- const step=()=>{if(!adOn){adBusy=false;return}if(k>=lv.s.path.length){adph.classList.add('won');setTimeout(adLoop,1600);return}t=apply(t,lv.s.path[k++]);adTubes.innerHTML=tubesHTML(t,CAP);setTimeout(step,420)};setTimeout(step,700)}
-function viewChecks(){const vh=innerHeight,r=ideasEl.getBoundingClientRect();if(r.top<vh*.8)ideasEl.classList.add('in');const a=adph.getBoundingClientRect();adOn=a.top<vh&&a.bottom>0;if(adOn&&!adBusy)adLoop()}
+const ar=rng(77),fr=rng(5);let adOn=false,adRun=0,adWas=false,adMode='watch',adT=null,adSel=-1;
+const adsBox=document.getElementById('adsBox');
+function anyMove(t,cap){for(let a=0;a<t.length;a++){if(!t[a].length||isDone(t[a],cap))continue;const mono=t[a].every(v=>v===t[a][0]);for(let b=0;b<t.length;b++){if(!legal(t,cap,a,b))continue;if(!t[b].length&&mono)continue;return true}}return false}
+const deProg=(t,cap)=>t.reduce((s,x)=>{let k=0;while(k<x.length&&x[k]===x[0])k++;return s+(k>1?k:0)+(isDone(x,cap)?2:0)},0);
+function deadEnd(t,cap,limit=20000){const nodes=[{s:t,p:-1,m:null,d:0}],seen=new Set([key(t)]);let h=0,best=null;
+ while(h<nodes.length&&nodes.length<limit){const c=nodes[h];if(c.d>=4&&!solved(c.s,cap)&&!anyMove(c.s,cap)){const p=deProg(c.s,cap);if(!best||p>best.p)best={i:h,p}}
+  for(const m of moves(c.s,cap)){const n=apply(c.s,m),k=key(n);if(!seen.has(k)){seen.add(k);nodes.push({s:n,p:h,m,d:c.d+1})}}h++}
+ if(!best)return null;const path=[];let i=best.i;while(nodes[i].p>=0){path.push(nodes[i].m);i=nodes[i].p}return path.reverse()}
+function hookLevel(){for(let g=0;g<200;g++){const t=gen(fr,4,CAP,1);if(solved(t,CAP))continue;const s=solve(t,CAP);if(!s.path)continue;const d=deadEnd(t,CAP);if(d&&d.length>=5)return{t,path:d}}return null}
+const adHTML=(t,sel=-1)=>t.map((x,i)=>`<button class="tube${i===sel?' sel':''}${isDone(x,CAP)?' done':''}" data-i="${i}" tabindex="${adMode==='play'?0:-1}" aria-label="Tube ${i+1}">${x.map(c=>`<span class="ball k${c}"></span>`).join('')}${'<span class="slot"></span>'.repeat(CAP-x.length)}</button>`).join('');
+const adDraw=()=>{adTubes.innerHTML=adHTML(adT,adSel)};
+function adStart(){const id=++adRun;adph.classList.remove('won','lost');adSel=-1;
+ const alive=()=>id===adRun&&adOn;
+ if(adMode==='play'){adT=goodLevel(ar).t;adDraw();return}
+ const lv=adMode==='fail'?hookLevel():goodLevel(ar),path=adMode==='fail'?lv.path:lv.s.path;adT=lv.t;adDraw();let k=0;
+ const step=()=>{if(!alive())return;if(k>=path.length){adph.classList.add(adMode==='fail'?'lost':'won');setTimeout(()=>{if(alive())adStart()},adMode==='fail'?2600:1600);return}adT=apply(adT,path[k++]);adDraw();setTimeout(step,adMode==='fail'?520:420)};setTimeout(step,800)}
+adTubes.addEventListener('click',e=>{if(adMode!=='play'||adph.classList.contains('won')||adph.classList.contains('lost'))return;const b=e.target.closest('.tube');if(!b)return;const i=+b.dataset.i;
+ if(adSel<0){if(adT[i].length&&!isDone(adT[i],CAP))adSel=i}else if(adSel===i)adSel=-1;else if(legal(adT,CAP,adSel,i)){adT=apply(adT,[adSel,i]);adSel=-1}else adSel=adT[i].length&&!isDone(adT[i],CAP)?i:-1;
+ adDraw();const id=adRun;
+ if(solved(adT,CAP)){adph.classList.add('won');setTimeout(()=>{if(id===adRun)adStart()},1800)}else if(!anyMove(adT,CAP)){adph.classList.add('lost');setTimeout(()=>{if(id===adRun)adStart()},2200)}});
+document.getElementById('adMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;adMode=b.dataset.m;adph.dataset.m=adsBox.dataset.m=adMode;
+ document.querySelectorAll('#adMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));adStart()});
+document.getElementById('adSkin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;adph.classList.remove('sk-nuts','sk-blocks');if(b.dataset.s!=='balls')adph.classList.add('sk-'+b.dataset.s);
+ document.querySelectorAll('#adSkin button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function viewChecks(){const vh=innerHeight,r=ideasEl.getBoundingClientRect();if(r.top<vh*.8)ideasEl.classList.add('in');const a=adph.getBoundingClientRect();adOn=a.top<vh&&a.bottom>0;if(adOn&&!adWas){if(adMode!=='play'||!adT)adStart()}else if(!adOn&&adWas&&adMode!=='play')adRun++;adWas=adOn}
 /* 7. kanban */
 const CARDS=[['Spec and rules','Спецификация и правила',2,'#ff5b3a'],['Level generator','Генератор уровней',4,'#ffd23f'],['Solver tuning','Настройка решателя',5,'#49c6ff'],['Publisher SDK','SDK паблишера',6,'#ff7ac6'],['First test build','Первый тестовый билд',8,'#ffd23f']];
 const kcols=[...document.querySelectorAll('#kb .kcol')];
