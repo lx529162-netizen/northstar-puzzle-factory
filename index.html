@@ -387,6 +387,30 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .stat{margin-top:22px;background:var(--c1);color:#1d0b06;border-radius:24px;padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .stat b{font:700 clamp(36px,5vw,52px) var(--hd)}
 .stat p{max-width:46ch;font-weight:600}
+.lab{margin-top:clamp(36px,6vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,32px);background:var(--bg2);border-radius:32px;padding:clamp(18px,3vw,32px)}
+.labL{display:flex;flex-direction:column;gap:16px}.labL h3{font-size:clamp(24px,3vw,32px)}
+.labL label,.pack label{display:block;font-weight:600;margin-bottom:8px}
+.labBtns{display:flex;gap:10px;flex-wrap:wrap}
+.packList{display:flex;flex-wrap:wrap;gap:8px;min-height:36px}
+.packList span{background:var(--deep);border-radius:999px;padding:7px 12px;font-size:14px;color:var(--ink)}
+.packList span i{font-style:normal;color:var(--c2)}
+.packList .ph{background:none;padding:7px 0;color:var(--mut)}
+.labR{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ccard{background:var(--deep);border-radius:20px;padding:14px 16px;min-height:104px}
+.ccard b{display:block;font:600 22px var(--hd);margin:2px 0 4px}.ccard p{color:var(--mut);margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:st}
+.steps li{background:var(--deep);border-radius:14px;padding:8px 8px 10px;font-size:13px;color:var(--mut);min-height:74px;transition:background .3s,color .3s}
+.steps li b{display:block;font:600 14px Inter,sans-serif;color:var(--ink);margin-bottom:2px}
+.steps li.on{background:#ffd23f22;color:var(--ink)}.steps li.done{background:#5fd06822;color:var(--ink)}
+.steps li.done b::after{content:" ✓";color:#5fd068}
+.cpv{background:var(--deep);border-radius:20px;min-height:210px;display:flex;align-items:center;justify-content:center;padding:14px}
+.cpv .tubes{gap:8px;min-height:0}.cpv .tube{width:clamp(34px,4.4vw,40px);cursor:default;gap:4px}
+.cpv .ph{color:var(--mut);text-align:center;font-size:15px;max-width:30ch}
+.cpv .agrid .a{cursor:default}
+.cpv.sk-nuts{background:#221d17}.cpv.sk-blocks{background:#120a26}.cpv.sk-nuts .agrid .a{border-radius:4px}.cpv.sk-blocks .agrid .a{color:#120a26;box-shadow:0 0 12px #b18cff88}
+.spark{display:flex;align-items:flex-end;gap:2px;height:40px}
+.spark i{flex:1;background:var(--c3);border-radius:2px 2px 0 0;min-height:2px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps li{font-size:0;min-height:0;padding:8px 4px;text-align:center}.steps li b{font-size:12px;margin:0}}
 @media(max-width:860px){.ideas{grid-template-columns:minmax(0,1fr)}.frow{grid-template-columns:minmax(0,7em) minmax(0,1fr)}}
 </style>
 <section class="band" id="ideas" data-lv="6" data-name="Ideas, not teams" data-ru="Идеи, а не команды">
@@ -412,6 +436,24 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
         <li><b>Drop fast, keep the learning</b>A concept that fails the test is dropped in days. Its levels, rules and results stay in the factory for the next one.</li>
       </ul>
     </div>
+    <div class="lab" id="lab">
+      <div class="labL">
+        <h3 data-i18n="labH">Try it: turn an idea into a test kit.</h3>
+        <p class="note" data-i18n="labP">Pick a mechanic, a setting and a pace. The factory writes the concept, builds a prototype, checks 30 levels with the solver and lines up three ads.</p>
+        <div><label id="lmL" data-i18n="lmL">Mechanic</label><div class="seg" id="lMech" role="group" aria-labelledby="lmL"><button aria-pressed="true" data-v="sort" data-i18n="gSort">Ball sort</button><button aria-pressed="false" data-v="arrows" data-i18n="gArr">Arrows</button></div></div>
+        <div><label id="ltL" data-i18n="ltL">Setting</label><div class="seg" id="lTheme" role="group" aria-labelledby="ltL"><button aria-pressed="true" data-v="balls" data-i18n="thC">Classic</button><button aria-pressed="false" data-v="nuts" data-i18n="thW">Workshop</button><button aria-pressed="false" data-v="blocks" data-i18n="thN">Neon</button></div></div>
+        <div><label id="lpL" data-i18n="lpL">Pace</label><div class="seg" id="lPace" role="group" aria-labelledby="lpL"><button aria-pressed="false" data-v="relaxed" data-i18n="pR">Relaxed</button><button aria-pressed="true" data-v="classic" data-i18n="pC">Classic</button><button aria-pressed="false" data-v="hard" data-i18n="pH">Hard</button></div></div>
+        <div class="labBtns"><button class="btn" id="labGo" data-i18n="labGo">Build the test kit</button><button class="btn alt" id="labRnd" data-i18n="labRnd">🎲 Random idea</button></div>
+        <div class="pack"><label data-i18n="packL">Your pack</label><div id="packList" class="packList"></div></div>
+      </div>
+      <div class="labR" aria-live="polite">
+        <div class="ccard"><span class="note" data-i18n="ccL">Concept</span><b id="cName"></b><p id="cPitch"></p></div>
+        <ol class="steps" id="steps"></ol>
+        <div class="cpv" id="cpv"></div>
+        <div class="spark" id="spark" aria-hidden="true"></div>
+        <p class="note" data-i18n="labNote">Real generator and solver for both mechanics. Store builds and test campaigns are made in the pilot.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -431,15 +473,15 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .adph .win.l{color:var(--c1);font-size:26px}.adph .win small{font:600 16px Inter,sans-serif;color:var(--ink)}
 .adph .hook{display:none!important}.adph[data-m=watch] .hook.hw,.adph[data-m=play] .hook.hp,.adph[data-m=clutch] .hook.hf{display:flex!important}
 .adph[data-m=play] .tube{cursor:pointer}
-.adph .k0{background:var(--c1)}.adph .k1{background:var(--c2)}.adph .k2{background:var(--c3)}.adph .k3{background:var(--c4)}
+:is(.adph,.cpv) .k0{background:var(--c1)}:is(.adph,.cpv) .k1{background:var(--c2)}:is(.adph,.cpv) .k2{background:var(--c3)}:is(.adph,.cpv) .k3{background:var(--c4)}
 .adph.sk-nuts{background:#221d17;box-shadow:0 0 0 8px #3a3127,0 30px 60px -20px #000a}
-.adph.sk-nuts .tube{border-radius:6px;background:repeating-linear-gradient(180deg,#ffffff10 0 3px,#ffffff2a 3px 6px);box-shadow:inset 0 0 0 2px #c9b99a66}
-.adph.sk-nuts .ball{border-radius:0;aspect-ratio:1.15;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);box-shadow:inset 0 0 0 5px #0003}
-.adph.sk-nuts .k0{background:#e8833a}.adph.sk-nuts .k1{background:#d9d2c3}.adph.sk-nuts .k2{background:#4fb39a}.adph.sk-nuts .k3{background:#9a7ad8}
+:is(.adph,.cpv).sk-nuts .tube{border-radius:6px;background:repeating-linear-gradient(180deg,#ffffff10 0 3px,#ffffff2a 3px 6px);box-shadow:inset 0 0 0 2px #c9b99a66}
+:is(.adph,.cpv).sk-nuts .ball{border-radius:0;aspect-ratio:1.15;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);box-shadow:inset 0 0 0 5px #0003}
+:is(.adph,.cpv).sk-nuts .k0{background:#e8833a}:is(.adph,.cpv).sk-nuts .k1{background:#d9d2c3}:is(.adph,.cpv).sk-nuts .k2{background:#4fb39a}:is(.adph,.cpv).sk-nuts .k3{background:#9a7ad8}
 .adph.sk-blocks{background:#120a26;box-shadow:0 0 0 8px #261a4a,0 30px 60px -20px #000a}
-.adph.sk-blocks .tube{border-radius:8px;background:#ffffff08;box-shadow:inset 0 0 0 2px #8b7cff66}
-.adph.sk-blocks .ball{border-radius:5px;box-shadow:0 0 10px currentColor}
-.adph.sk-blocks .k0{background:#ff4fd8;color:#ff4fd8}.adph.sk-blocks .k1{background:#5ff2ff;color:#5ff2ff}.adph.sk-blocks .k2{background:#c8ff4f;color:#c8ff4f}.adph.sk-blocks .k3{background:#ffb84f;color:#ffb84f}
+:is(.adph,.cpv).sk-blocks .tube{border-radius:8px;background:#ffffff08;box-shadow:inset 0 0 0 2px #8b7cff66}
+:is(.adph,.cpv).sk-blocks .ball{border-radius:5px;box-shadow:0 0 10px currentColor}
+:is(.adph,.cpv).sk-blocks .k0{background:#ff4fd8;color:#ff4fd8}:is(.adph,.cpv).sk-blocks .k1{background:#5ff2ff;color:#5ff2ff}:is(.adph,.cpv).sk-blocks .k2{background:#c8ff4f;color:#c8ff4f}:is(.adph,.cpv).sk-blocks .k3{background:#ffb84f;color:#ffb84f}
 .adctl{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
 .aseg{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:var(--deep)}
 .aseg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
@@ -548,7 +590,8 @@ footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14p
 {
 const RU={
 lvl:'Уровень',navCta:'Созвониться',h1:'<span>Механика — неделя.</span> <span class="hl">Найти хит — месяцы.</span> <span>Уровни — годы.</span>',
-gL:'Игра',gSort:'Ball sort',gArr:'Стрелки',gMore:'Ваша игра 🔒',smpL:'Уровень из отгруженной партии',
+gL:'Игра',labH:'Попробуйте: превратите идею в набор для теста.',labP:'Выберите механику, сеттинг и темп. Фабрика опишет концепт, соберёт прототип, проверит решателем 30 уровней и подготовит три рекламы.',lmL:'Механика',ltL:'Сеттинг',lpL:'Темп',thC:'Классика',thW:'Мастерская',thN:'Неон',pR:'Спокойный',pC:'Классический',pH:'Сложный',labGo:'Собрать набор',labRnd:'🎲 Случайная идея',packL:'Ваш пакет идей',ccL:'Концепт',labNote:'Генератор и решатель настоящие для обеих механик. Билды для сторов и тестовые кампании делаются в пилоте.',
+gSort:'Ball sort',gArr:'Стрелки',gMore:'Ваша игра 🔒',smpL:'Уровень из отгруженной партии',
 audInv:'Инвестору или паблишеру: проверить много идей до найма студии',audLive:'Студии с живой игрой: уровни и реклама каждый месяц',
 aLose:'Ходов больше нет!<small>Сможешь лучше?</small>',amW:'ASMR',amP:'Playable',amF:'На грани',asB:'Шарики',asN:'Гайки',asK:'Неоновые блоки',
 aNoteP:'Нажмите на колбу, чтобы переложить верхний шарик. Этот же код уровня уходит в рекламные сети как HTML5 playable.',aNoteF:'Решатель находит момент, когда выигрывает только один ход. Настоящее напряжение без фейкового провала.',
@@ -764,6 +807,38 @@ document.getElementById('adMode').addEventListener('click',e=>{const b=e.target.
 document.getElementById('adSkin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;adph.classList.remove('sk-nuts','sk-blocks');if(b.dataset.s!=='balls')adph.classList.add('sk-'+b.dataset.s);
  document.querySelectorAll('#adSkin button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function viewChecks(){const vh=innerHeight,r=ideasEl.getBoundingClientRect();if(r.top<vh*.8)ideasEl.classList.add('in');const a=adph.getBoundingClientRect();adOn=a.top<vh&&a.bottom>0;if(adOn&&!adWas){if(adMode!=='play'||!adT)adStart()}else if(!adOn&&adWas&&adMode!=='play')adRun++;adWas=adOn}
+/* idea lab: concept -> prototype -> levels -> ads -> test kit */
+const lab={mech:seg('lMech'),theme:seg('lTheme'),pace:seg('lPace')},labGo=document.getElementById('labGo'),labRnd=document.getElementById('labRnd'),cpv=document.getElementById('cpv'),spark=document.getElementById('spark'),stepsEl=document.getElementById('steps'),packEl=document.getElementById('packList');
+const LM={sort:['Sort','Сорт'],arrows:['Arrows','Стрелки']},LT={balls:['Classic','Классика'],nuts:['Workshop','Мастерская'],blocks:['Neon','Неон']},LPACE={relaxed:['Relaxed','Спокойный'],classic:['Classic','Классический'],hard:['Hard','Сложный']};
+const LTHING={sort:{balls:['balls','шарики'],nuts:['nuts','гайки'],blocks:['glowing blocks','неоновые блоки']},arrows:{balls:['arrows','стрелки'],nuts:['planks','доски'],blocks:['light beams','лучи']}};
+const LPITCH={relaxed:['Calm pace for short sessions.','Спокойный темп для коротких сессий.'],classic:['A steady ramp with breathers.','Плавный рост сложности с передышками.'],hard:['Tough levels for puzzle fans.','Сложные уровни для фанатов пазлов.']};
+const LPAR={sort:{relaxed:[3,2,5],classic:[3,2,8],hard:[4,2,13]},arrows:{relaxed:[.6,.85,2],classic:[.75,.8,3],hard:[.85,.75,5]}};
+let kit=null,pack=[],labBusy=false;
+const kitName=k=>k?L(`${LT[k.theme][0]} ${LM[k.mech][0]}`,`${LM[k.mech][1]} · ${LT[k.theme][1]}`):'';
+function labAgen(r,dens,bias){const g=[];for(let y=0;y<AH;y++)for(let x=0;x<AW;x++){if(r()>=dens){g.push(-1);continue}let d;if(r()<bias){const dist=[y,AW-1-x,AH-1-y,x],m=Math.min(...dist),c=[0,1,2,3].filter(k=>dist[k]===m);d=c[Math.floor(r()*c.length)]}else d=Math.floor(r()*4);g.push(d)}return g}
+function labTry(k,r){const P=LPAR[k.mech][k.pace];
+ if(k.mech==='sort'){const t=gen(r,P[0],CAP,P[1]),kk=key(t);if(solved(t,CAP)||k.seen.has(kk))return null;k.seen.add(kk);const res=solve(t,CAP,25000);return res.path&&res.path.length>=P[2]?{lv:t,d:score(res)}:null}
+ const a=labAgen(r,P[0],P[1]),kk=a.join(',');if(k.seen.has(kk))return null;k.seen.add(kk);const res=asolve(a);return !res.fail&&res.rounds>=P[2]?{lv:a,d:res.rounds+Math.log2(res.n)}:null}
+function drawCpv(){if(!kit||!kit.lv){cpv.className='cpv';cpv.innerHTML=`<p class="ph">${L('Pick an idea and press Build. The prototype appears here.','Выберите идею и нажмите «Собрать». Здесь появится прототип.')}</p>`;return}
+ cpv.className='cpv'+(kit.theme==='balls'?'':' sk-'+kit.theme);
+ cpv.innerHTML=kit.mech==='sort'?`<div class="tubes">${kit.lv.map(x=>`<div class="tube">${x.map(c=>`<span class="ball k${c}"></span>`).join('')}${'<span class="slot"></span>'.repeat(CAP-x.length)}</div>`).join('')}</div>`
+  :`<div class="agrid" style="grid-template-columns:repeat(${AW},auto)">${kit.lv.map(d=>d<0?'<span class="e"></span>':`<span class="a k${d}">${ACH[d]}</span>`).join('')}</div>`}
+function drawSteps(){const st=kit?kit.st:0,S=[[L('Concept','Концепт'),L('Name and rules','Название и правила')],[L('Prototype','Прототип'),L('Playable core','Играбельное ядро')],[L('Levels','Уровни'),kit&&st>=3?L(`${kit.ok}/30 checked · ${kit.no} rejected`,`${kit.ok}/30 проверено · ${kit.no} в брак`):L('30, checked by the solver','30, проверены решателем')],[L('Ads','Реклама'),L('ASMR, playable, clutch','ASMR, playable, на грани')],[L('Test kit','Тест'),L('Ready for a CPI test','Готов к CPI-тесту')]];
+ stepsEl.innerHTML=S.map((x,i)=>`<li class="${st>i+1?'done':st===i+1?'on':''}"><b>${x[0]}</b>${x[1]}</li>`).join('')}
+function drawPack(){packEl.innerHTML=pack.length?pack.map(k=>`<span>${kitName(k)} · ${LPACE[k.pace][lang==='ru'?1:0]} <i>· ${k.ok} ${L('levels','ур.')}</i></span>`).join(''):`<span class="ph">${L('Empty. Build a kit, then try another idea.','Пусто. Соберите один набор, потом попробуйте другую идею.')}</span>`}
+function drawSpark(k){if(!k||!k.ds.length){spark.innerHTML='';return}const lo=Math.min(...k.ds),hi=Math.max(...k.ds),sp=hi-lo||1;spark.innerHTML=k.ds.map(v=>`<i style="height:${(18+82*(v-lo)/sp).toFixed(0)}%"></i>`).join('')}
+function drawLab(){document.getElementById('cName').textContent=kit?kitName(kit):L('Your next game','Ваша следующая игра');document.getElementById('cPitch').textContent=kit?L(`${LM[kit.mech][0]==='Sort'?`Sort the ${LTHING.sort[kit.theme][0]} until every tube holds one colour.`:`Tap the ${LTHING.arrows[kit.theme][0]} to clear the board. Pick the wrong order and you are stuck.`} ${LPITCH[kit.pace][0]}`,`${kit.mech==='sort'?`Разложите ${LTHING.sort[kit.theme][1]} так, чтобы в каждой колбе был один цвет.`:`Нажимайте на ${LTHING.arrows[kit.theme][1]}, чтобы очистить поле. Ошибся с порядком — застрял.`} ${LPITCH[kit.pace][1]}`):L('Mechanic, setting and pace become a one-line pitch.','Механика, сеттинг и темп превращаются в питч из одной строки.');
+ drawSteps();drawCpv();drawSpark(kit);drawPack()}
+function labBuild(){if(labBusy)return;labBusy=true;labGo.disabled=labRnd.disabled=true;
+ const k={mech:lab.mech(),theme:lab.theme(),pace:lab.pace(),st:1,ok:0,no:0,ds:[],lv:null,seen:new Set()},r=rng(Math.floor(Math.random()*1e6));kit=k;drawLab();let tries=0;
+ const next=(f,ms)=>setTimeout(f,ms);
+ next(()=>{k.st=2;drawSteps();
+  next(()=>{while(!k.lv&&tries<400){tries++;const x=labTry(k,r);if(x){k.lv=x.lv;k.ok=1;k.ds.push(x.d)}else k.no++}drawCpv();k.st=3;drawLab();
+   const per=k.mech==='arrows'?14:3;const tick=()=>{for(let n=0;n<per&&k.ok<30&&tries<900;n++){tries++;const x=labTry(k,r);if(x){k.ok++;k.ds.push(x.d)}else k.no++}drawSteps();drawSpark(k);
+    if(k.ok<30&&tries<900)return next(tick,45);
+    next(()=>{k.st=4;drawSteps();next(()=>{k.st=5;drawSteps();next(()=>{k.st=6;drawSteps();pack.push(k);if(pack.length>6)pack.shift();drawPack();labBusy=false;labGo.disabled=labRnd.disabled=false},450)},450)},300)};tick()},500)},450)}
+labGo.addEventListener('click',labBuild);
+labRnd.addEventListener('click',()=>{if(labBusy)return;['lMech','lTheme','lPace'].forEach(id=>{const bs=[...document.querySelectorAll(`#${id} button`)],b=bs[Math.floor(Math.random()*bs.length)];bs.forEach(x=>x.setAttribute('aria-pressed',x===b))});labBuild()});
 /* 7. kanban */
 const CARDS=[['Spec and rules','Спецификация и правила',2,'#ff5b3a'],['Level generator','Генератор уровней',4,'#ffd23f'],['Solver tuning','Настройка решателя',5,'#49c6ff'],['Publisher SDK','SDK паблишера',6,'#ff7ac6'],['First test build','Первый тестовый билд',8,'#ffd23f']];
 const kcols=[...document.querySelectorAll('#kb .kcol')];
@@ -783,7 +858,7 @@ const secs=[...document.querySelectorAll('[data-lv]')],hudN=document.getElementB
 function setLang(l){lang=l;document.documentElement.lang=l;try{localStorage.setItem('ns-lang',l)}catch(_){}
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=l==='ru'&&RU[k]!==undefined?RU[k]:EN[k]});
  document.getElementById('lgEn').setAttribute('aria-pressed',l==='en');document.getElementById('lgRu').setAttribute('aria-pressed',l==='ru');
- heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();drawRun();drawSmp();drawHookP();drawHookC();drawEnergy();if(!rw.hidden)drawRw();if(typeof fit==='function'&&pins)fit();onScroll()}
+ heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();drawRun();drawSmp();drawHookP();drawHookC();drawLab();drawEnergy();if(!rw.hidden)drawRw();if(typeof fit==='function'&&pins)fit();onScroll()}
 document.getElementById('lgEn').addEventListener('click',()=>setLang('en'));
 document.getElementById('lgRu').addEventListener('click',()=>setLang('ru'));
 
