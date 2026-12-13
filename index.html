@@ -768,9 +768,13 @@ function viewChecks(){const vh=innerHeight,r=ideasEl.getBoundingClientRect();if(
 const CARDS=[['Spec and rules','Спецификация и правила',2,'#ff5b3a'],['Level generator','Генератор уровней',4,'#ffd23f'],['Solver tuning','Настройка решателя',5,'#49c6ff'],['Publisher SDK','SDK паблишера',6,'#ff7ac6'],['First test build','Первый тестовый билд',8,'#ffd23f']];
 const kcols=[...document.querySelectorAll('#kb .kcol')];
 const kcards=CARDS.map(c=>{const d=document.createElement('div');d.className='kcard';d.style.setProperty('--k',c[3]);return d});
-function drawCards(){kcards.forEach((d,i)=>{const c=CARDS[i];d.innerHTML=`${L(c[0],c[1])}<small>${L('Forecast: week ','Прогноз: неделя ')}${c[2]}</small>`})}
+function drawCards(){kcards.forEach((d,i)=>{const c=CARDS[i];d.innerHTML=`${L(c[0],c[1])}<small>${L('Forecast: week ','Прогноз: неделя ')}${c[2]}</small>`});kSize()}
 let kstate='';
-R.kanban=p=>{const pos=kcards.map((_,i)=>Math.max(0,Math.min(3,Math.floor(p*7.5-i*.9))));const s=pos.join();if(s===kstate)return;kstate=s;kcards.forEach((c,i)=>kcols[pos[i]].appendChild(c))};
+const kStill=matchMedia('(prefers-reduced-motion: reduce)');
+function kSize(){kcols.forEach(c=>c.style.minHeight='');const back=kcards.map(c=>c.parentNode);kcards.forEach(c=>kcols[0].appendChild(c));const h=kcols[0].offsetHeight;kcols.forEach(c=>c.style.minHeight=h+'px');kcards.forEach((c,i)=>back[i]?back[i].appendChild(c):c.remove())}
+R.kanban=p=>{const pos=kcards.map((_,i)=>Math.max(0,Math.min(3,Math.floor(p*7.5-i*.9))));const s=pos.join();if(s===kstate)return;kstate=s;
+ const first=kcards.map(c=>c.isConnected?c.getBoundingClientRect():null);kcards.forEach((c,i)=>kcols[pos[i]].appendChild(c));if(kStill.matches)return;
+ kcards.forEach((c,i)=>{const f=first[i];if(!f)return;const l=c.getBoundingClientRect(),dx=f.left-l.left,dy=f.top-l.top;if(!dx&&!dy)return;c.style.transition='none';c.style.transform=`translate(${dx}px,${dy}px)`;c.getBoundingClientRect();c.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';c.style.transform=''})};
 
 document.getElementById('copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('aliaksei.zauyalau@gmail.com');b.textContent=L('Copied','Скопировано')}catch(_){b.textContent='aliaksei.zauyalau@gmail.com'}});
 
@@ -787,7 +791,7 @@ document.getElementById('lgRu').addEventListener('click',()=>setLang('ru'));
 let ticking=false;
 function frame(){ticking=false;pins.forEach(el=>{const f=R[el.dataset.scene];if(f)f(prog(el))});viewChecks();let c=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.45)c=s}hudN.textContent=c.dataset.lv;hudT.textContent=lang==='ru'?c.dataset.ru:c.dataset.name;hudB.style.width=(c.dataset.lv/8*100)+'%'}
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{fit();onScroll()});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{kSize();fit();onScroll()});
 const ro=new ResizeObserver(onScroll);ro.observe(wall);
 setLang(lang);
 fit();frame();
