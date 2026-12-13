@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{color-scheme:dark;--bg:#0b3338;--bg2:#0e4046;--deep:#072529;--ink:#f3f0e6;--mut:#b9cfcc;--line:rgba(243,240,230,.14);--c1:#ff5b3a;--c2:#ffd23f;--c3:#49c6ff;--c4:#ff7ac6;--hd:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;--hand:Caveat,"Comic Sans MS",cursive}
 html[lang=ru]{--hd:Nunito,"Arial Rounded MT Bold",system-ui,sans-serif}
 html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3{font-weight:800}
@@ -113,7 +114,7 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:24px}}
 .pin.nofit{height:auto!important}.pin.nofit .stage{position:static;height:auto;overflow:visible;display:block;padding:clamp(56px,8vw,96px) max(5vw,16px)}
 #sketch.nofit .sk-single,#sketch.nofit .tabs{display:none}#sketch.nofit .sk-list{display:grid}
-@media (max-width:860px),(max-height:640px){.pin{height:auto!important}.stage{position:static;height:auto;overflow:visible;display:block;padding:clamp(56px,10vw,88px) max(5vw,16px)}.scene3d{height:470px;clip-path:inset(0)}.phone{width:min(170px,44vw)}.wallbox,.chipbox{height:min(70vw,420px)}.kcol{height:300px;min-height:0;overflow:hidden}.prompt{min-height:4.4em}}
+@media (max-width:860px),(max-height:640px){.pin{height:auto!important}.stage{position:static;height:auto;overflow:visible;display:block;padding:clamp(56px,10vw,88px) max(5vw,16px)}.scene3d{height:470px;clip-path:inset(0)}.phone{width:min(170px,44vw)}.wallbox,.chipbox{height:min(70vw,420px)}.prompt{min-height:4.4em}}
 #lv2{height:260vh;background:var(--bg)}
 .scene3d{perspective:1400px;display:flex;justify-content:center;align-items:center;height:min(68svh,560px)}
 .phone{position:relative;width:min(230px,42vw);aspect-ratio:9/19;transform-style:preserve-3d}
@@ -534,7 +535,7 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .kcol h3{font:600 15px Inter,sans-serif;color:var(--mut);margin-bottom:8px}
 .kcard{background:var(--bg2);border-radius:12px;padding:8px 10px;font-size:14px;margin-bottom:8px;box-shadow:inset 3px 0 0 var(--k)}
 .kcard small{display:block;color:var(--mut);font-size:13px}
-@media(max-width:700px){.kcard{font-size:13px;padding:6px}.kcard small{display:none}.kcol{min-height:220px}}
+@media(max-width:700px){.kb{gap:6px}.kcol{padding:7px;min-height:220px}.kcol h3{font-size:12px;overflow-wrap:anywhere}.kcard{font-size:12px;line-height:1.25;padding:6px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.kcard small{display:none}}
 </style>
 <section class="pin" id="lv7" data-lv="7" data-name="The team" data-ru="Команда" data-scene="kanban">
   <div class="stage"><div class="two">
@@ -874,7 +875,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=
 const ro=new ResizeObserver(onScroll);ro.observe(wall);
 setLang(lang);
 fit();frame();
-addEventListener('load',()=>{fit();onScroll()});document.fonts&&document.fonts.ready.then(()=>{fit();onScroll()});
+addEventListener('load',()=>{kSize();fit();onScroll()});document.fonts&&document.fonts.ready.then(()=>{kSize();fit();onScroll()});
 }
 </script>
 </body>
