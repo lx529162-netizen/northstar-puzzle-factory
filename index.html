@@ -388,7 +388,8 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .stat b{font:700 clamp(36px,5vw,52px) var(--hd)}
 .stat p{max-width:46ch;font-weight:600}
 .lab{margin-top:clamp(36px,6vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,32px);background:var(--bg2);border-radius:32px;padding:clamp(18px,3vw,32px)}
-.labL{display:flex;flex-direction:column;gap:16px}.labL h3{font-size:clamp(24px,3vw,32px)}
+.labL{display:flex;flex-direction:column;gap:16px}
+.labL .energy{margin:0 0 -8px}.labL h3{font-size:clamp(24px,3vw,32px)}
 .labL label,.pack label{display:block;font-weight:600;margin-bottom:8px}
 .labBtns{display:flex;gap:10px;flex-wrap:wrap}
 .packList{display:flex;flex-wrap:wrap;gap:8px;min-height:36px}
@@ -443,7 +444,8 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
         <div><label id="lmL" data-i18n="lmL">Mechanic</label><div class="seg" id="lMech" role="group" aria-labelledby="lmL"><button aria-pressed="true" data-v="sort" data-i18n="gSort">Ball sort</button><button aria-pressed="false" data-v="arrows" data-i18n="gArr">Arrows</button></div></div>
         <div><label id="ltL" data-i18n="ltL">Setting</label><div class="seg" id="lTheme" role="group" aria-labelledby="ltL"><button aria-pressed="true" data-v="balls" data-i18n="thC">Classic</button><button aria-pressed="false" data-v="nuts" data-i18n="thW">Workshop</button><button aria-pressed="false" data-v="blocks" data-i18n="thN">Neon</button></div></div>
         <div><label id="lpL" data-i18n="lpL">Pace</label><div class="seg" id="lPace" role="group" aria-labelledby="lpL"><button aria-pressed="false" data-v="relaxed" data-i18n="pR">Relaxed</button><button aria-pressed="true" data-v="classic" data-i18n="pC">Classic</button><button aria-pressed="false" data-v="hard" data-i18n="pH">Hard</button></div></div>
-        <div class="labBtns"><button class="btn" id="labGo" data-i18n="labGo">Build the test kit</button><button class="btn alt" id="labRnd" data-i18n="labRnd">🎲 Random idea</button></div>
+        <p class="energy" id="labEnergy"></p>
+        <div class="labBtns"><button class="btn" id="labGo">Build the test kit</button><button class="btn alt" id="labRnd" data-i18n="labRnd">🎲 Random idea</button></div>
         <div class="pack"><label data-i18n="packL">Your pack</label><div id="packList" class="packList"></div></div>
       </div>
       <div class="labR" aria-live="polite">
@@ -590,7 +592,7 @@ footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14p
 {
 const RU={
 lvl:'Уровень',navCta:'Созвониться',h1:'<span>Механика — неделя.</span> <span class="hl">Найти хит — месяцы.</span> <span>Уровни — годы.</span>',
-gL:'Игра',labH:'Попробуйте: превратите идею в набор для теста.',labP:'Выберите механику, сеттинг и темп. Фабрика опишет концепт, соберёт прототип, проверит решателем 30 уровней и подготовит три рекламы.',lmL:'Механика',ltL:'Сеттинг',lpL:'Темп',thC:'Классика',thW:'Мастерская',thN:'Неон',pR:'Спокойный',pC:'Классический',pH:'Сложный',labGo:'Собрать набор',labRnd:'🎲 Случайная идея',packL:'Ваш пакет идей',ccL:'Концепт',labNote:'Генератор и решатель настоящие для обеих механик. Билды для сторов и тестовые кампании делаются в пилоте.',
+gL:'Игра',labH:'Попробуйте: превратите идею в набор для теста.',labP:'Выберите механику, сеттинг и темп. Фабрика опишет концепт, соберёт прототип, проверит решателем 30 уровней и подготовит три рекламы.',lmL:'Механика',ltL:'Сеттинг',lpL:'Темп',thC:'Классика',thW:'Мастерская',thN:'Неон',pR:'Спокойный',pC:'Классический',pH:'Сложный',labRnd:'🎲 Случайная идея',packL:'Ваш пакет идей',ccL:'Концепт',labNote:'Генератор и решатель настоящие для обеих механик. Билды для сторов и тестовые кампании делаются в пилоте.',
 gSort:'Ball sort',gArr:'Стрелки',gMore:'Ваша игра 🔒',smpL:'Уровень из отгруженной партии',
 audInv:'Инвестору или паблишеру: проверить много идей до найма студии',audLive:'Студии с живой игрой: уровни и реклама каждый месяц',
 aLose:'Ходов больше нет!<small>Сможешь лучше?</small>',amW:'ASMR',amP:'Playable',amF:'На грани',asB:'Шарики',asN:'Гайки',asK:'Неоновые блоки',
@@ -753,15 +755,15 @@ const gSeg=document.getElementById('gSeg'),runBtn=document.getElementById('runBt
 const setGame=g=>{game=g;gSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===g))};
 let rwKind='energy',rwLeft=0,rwTimer=0;const energyEl=document.getElementById('energy');
 const hms=n=>[n/3600|0,(n/60|0)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':');
-function drawRw(){const E=rwKind==='energy',$=id=>document.getElementById(id);
- $('rwTag').textContent=E?L('Factory energy 0/2','Энергия фабрики 0/2'):L('Locked 🔒','Закрыто 🔒');
- $('rwH').textContent=E?L('Out of factory energy','Кончилась энергия фабрики'):L('Your game is locked','Ваша игра пока закрыта');
- $('rwP').textContent=(E?L('You built 2 of 2 free prototypes. ','Вы собрали 2 из 2 бесплатных прототипов. '):L('Free energy covers two demo games. Your own genre takes a call. ','Бесплатной энергии хватает на две демо-игры. Для вашего жанра нужен созвон. '))+L("A game would ask you to watch a 30-second ad here. We're more honest: let's just talk for 15 minutes.",'В игре здесь попросили бы посмотреть 30-секундную рекламу. Мы честнее: давайте просто созвонимся на 15 минут.');
- $('rwGo').textContent=L('▶ 15-min call · +∞ prototypes','▶ Созвон 15 мин · +∞ прототипов');$('rwNo').textContent=L('Back to the games','Вернуться к играм');drawWait()}
+function drawRw(){const K=rwKind,$=id=>document.getElementById(id);
+ $('rwTag').textContent=K==='energy'?L('Factory energy 0/2','Энергия фабрики 0/2'):K==='lab'?L('Idea energy 0/2','Энергия идей 0/2'):L('Locked 🔒','Закрыто 🔒');
+ $('rwH').textContent=K==='energy'?L('Out of factory energy','Кончилась энергия фабрики'):K==='lab'?L('Out of idea energy','Кончилась энергия идей'):L('Your game is locked','Ваша игра пока закрыта');
+ $('rwP').textContent=(K==='energy'?L('You built 2 of 2 free prototypes. ','Вы собрали 2 из 2 бесплатных прототипов. '):K==='lab'?L('You built 2 of 2 free test kits. ','Вы собрали 2 из 2 бесплатных наборов для теста. '):L('Free energy covers two demo games. Your own genre takes a call. ','Бесплатной энергии хватает на две демо-игры. Для вашего жанра нужен созвон. '))+L("A game would ask you to watch a 30-second ad here. We're more honest: let's just talk for 15 minutes.",'В игре здесь попросили бы посмотреть 30-секундную рекламу. Мы честнее: давайте просто созвонимся на 15 минут.');
+ $('rwGo').textContent=K==='lab'?L('▶ 15-min call · +∞ ideas','▶ Созвон 15 мин · +∞ идей'):L('▶ 15-min call · +∞ prototypes','▶ Созвон 15 мин · +∞ прототипов');$('rwNo').textContent=K==='lab'?L('Back to the ideas','Вернуться к идеям'):L('Back to the games','Вернуться к играм');drawWait()}
 function drawWait(){document.getElementById('rwWait').textContent=L('Wait for energy: ','Ждать энергию: ')+hms(rwLeft)}
 function drawEnergy(){const left=Math.max(0,2-runs);energyEl.classList.toggle('zero',!left);energyEl.textContent=`⚡ ${left}/2 `+L('free prototypes','бесплатных прототипа')+(offered&&!left?L(' · extra runs are on us',' · дальше за наш счёт'):'')}
 function openRw(kind){rwKind=kind;rwBack=document.activeElement;rwLeft=86399;drawRw();rw.hidden=false;clearInterval(rwTimer);rwTimer=setInterval(()=>{rwLeft=Math.max(0,rwLeft-1);drawWait()},1000);document.getElementById('rwGo').focus()}
-function closeRw(){rw.hidden=true;clearInterval(rwTimer);if(rwKind==='energy')offered=true;drawRun();drawEnergy();if(rwBack)rwBack.focus()}
+function closeRw(){rw.hidden=true;clearInterval(rwTimer);if(rwKind==='energy')offered=true;if(rwKind==='lab')labOffered=true;drawRun();drawEnergy();drawLabEnergy();if(rwBack)rwBack.focus()}
 document.getElementById('rwNo').addEventListener('click',closeRw);document.getElementById('rwGo').addEventListener('click',()=>setTimeout(closeRw,300));
 rw.addEventListener('click',e=>{if(e.target===rw)closeRw()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!rw.hidden)closeRw()});
 gSeg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||running)return;if(b.dataset.v==='more'){openRw(runs>=2?'energy':'lock');return}setGame(b.dataset.v);drawRun()});
@@ -813,7 +815,9 @@ const LM={sort:['Sort','Сорт'],arrows:['Arrows','Стрелки']},LT={balls
 const LTHING={sort:{balls:['balls','шарики'],nuts:['nuts','гайки'],blocks:['glowing blocks','неоновые блоки']},arrows:{balls:['arrows','стрелки'],nuts:['planks','доски'],blocks:['light beams','лучи']}};
 const LPITCH={relaxed:['Calm pace for short sessions.','Спокойный темп для коротких сессий.'],classic:['A steady ramp with breathers.','Плавный рост сложности с передышками.'],hard:['Tough levels for puzzle fans.','Сложные уровни для фанатов пазлов.']};
 const LPAR={sort:{relaxed:[3,2,5],classic:[3,2,8],hard:[4,2,13]},arrows:{relaxed:[.6,.85,2],classic:[.75,.8,3],hard:[.85,.75,5]}};
-let kit=null,pack=[],labBusy=false;
+let kit=null,pack=[],labBusy=false,labRuns=0,labOffered=false;const labEn=document.getElementById('labEnergy');
+const labLocked=()=>labRuns>=2&&!labOffered;
+function drawLabEnergy(){const left=Math.max(0,2-labRuns);labEn.classList.toggle('zero',!left);labEn.textContent=`⚡ ${left}/2 `+L('free ideas','бесплатных идеи')+(labOffered&&!left?L(' · extra ideas are on us',' · дальше за наш счёт'):'');labGo.textContent=labLocked()?L('Build a third idea ⚡','Собрать третью идею ⚡'):L('Build the test kit','Собрать набор')}
 const kitName=k=>k?L(`${LT[k.theme][0]} ${LM[k.mech][0]}`,`${LM[k.mech][1]} · ${LT[k.theme][1]}`):'';
 function labAgen(r,dens,bias){const g=[];for(let y=0;y<AH;y++)for(let x=0;x<AW;x++){if(r()>=dens){g.push(-1);continue}let d;if(r()<bias){const dist=[y,AW-1-x,AH-1-y,x],m=Math.min(...dist),c=[0,1,2,3].filter(k=>dist[k]===m);d=c[Math.floor(r()*c.length)]}else d=Math.floor(r()*4);g.push(d)}return g}
 function labTry(k,r){const P=LPAR[k.mech][k.pace];
@@ -829,16 +833,16 @@ function drawPack(){packEl.innerHTML=pack.length?pack.map(k=>`<span>${kitName(k)
 function drawSpark(k){if(!k||!k.ds.length){spark.innerHTML='';return}const lo=Math.min(...k.ds),hi=Math.max(...k.ds),sp=hi-lo||1;spark.innerHTML=k.ds.map(v=>`<i style="height:${(18+82*(v-lo)/sp).toFixed(0)}%"></i>`).join('')}
 function drawLab(){document.getElementById('cName').textContent=kit?kitName(kit):L('Your next game','Ваша следующая игра');document.getElementById('cPitch').textContent=kit?L(`${LM[kit.mech][0]==='Sort'?`Sort the ${LTHING.sort[kit.theme][0]} until every tube holds one colour.`:`Tap the ${LTHING.arrows[kit.theme][0]} to clear the board. Pick the wrong order and you are stuck.`} ${LPITCH[kit.pace][0]}`,`${kit.mech==='sort'?`Разложите ${LTHING.sort[kit.theme][1]} так, чтобы в каждой колбе был один цвет.`:`Нажимайте на ${LTHING.arrows[kit.theme][1]}, чтобы очистить поле. Ошибся с порядком — застрял.`} ${LPITCH[kit.pace][1]}`):L('Mechanic, setting and pace become a one-line pitch.','Механика, сеттинг и темп превращаются в питч из одной строки.');
  drawSteps();drawCpv();drawSpark(kit);drawPack()}
-function labBuild(){if(labBusy)return;labBusy=true;labGo.disabled=labRnd.disabled=true;
+function labBuild(){if(labBusy)return;if(labLocked()){openRw('lab');return}labBusy=true;labGo.disabled=labRnd.disabled=true;
  const k={mech:lab.mech(),theme:lab.theme(),pace:lab.pace(),st:1,ok:0,no:0,ds:[],lv:null,seen:new Set()},r=rng(Math.floor(Math.random()*1e6));kit=k;drawLab();let tries=0;
  const next=(f,ms)=>setTimeout(f,ms);
  next(()=>{k.st=2;drawSteps();
   next(()=>{while(!k.lv&&tries<400){tries++;const x=labTry(k,r);if(x){k.lv=x.lv;k.ok=1;k.ds.push(x.d)}else k.no++}drawCpv();k.st=3;drawLab();
    const per=k.mech==='arrows'?14:3;const tick=()=>{for(let n=0;n<per&&k.ok<30&&tries<900;n++){tries++;const x=labTry(k,r);if(x){k.ok++;k.ds.push(x.d)}else k.no++}drawSteps();drawSpark(k);
     if(k.ok<30&&tries<900)return next(tick,45);
-    next(()=>{k.st=4;drawSteps();next(()=>{k.st=5;drawSteps();next(()=>{k.st=6;drawSteps();pack.push(k);if(pack.length>6)pack.shift();drawPack();labBusy=false;labGo.disabled=labRnd.disabled=false},450)},450)},300)};tick()},500)},450)}
+    next(()=>{k.st=4;drawSteps();next(()=>{k.st=5;drawSteps();next(()=>{k.st=6;drawSteps();pack.push(k);if(pack.length>6)pack.shift();drawPack();labRuns++;drawLabEnergy();labBusy=false;labGo.disabled=labRnd.disabled=false},450)},450)},300)};tick()},500)},450)}
 labGo.addEventListener('click',labBuild);
-labRnd.addEventListener('click',()=>{if(labBusy)return;['lMech','lTheme','lPace'].forEach(id=>{const bs=[...document.querySelectorAll(`#${id} button`)],b=bs[Math.floor(Math.random()*bs.length)];bs.forEach(x=>x.setAttribute('aria-pressed',x===b))});labBuild()});
+labRnd.addEventListener('click',()=>{if(labBusy)return;if(labLocked()){openRw('lab');return}['lMech','lTheme','lPace'].forEach(id=>{const bs=[...document.querySelectorAll(`#${id} button`)],b=bs[Math.floor(Math.random()*bs.length)];bs.forEach(x=>x.setAttribute('aria-pressed',x===b))});labBuild()});
 /* 7. kanban */
 const CARDS=[['Spec and rules','Спецификация и правила',2,'#ff5b3a'],['Level generator','Генератор уровней',4,'#ffd23f'],['Solver tuning','Настройка решателя',5,'#49c6ff'],['Publisher SDK','SDK паблишера',6,'#ff7ac6'],['First test build','Первый тестовый билд',8,'#ffd23f']];
 const kcols=[...document.querySelectorAll('#kb .kcol')];
@@ -858,7 +862,7 @@ const secs=[...document.querySelectorAll('[data-lv]')],hudN=document.getElementB
 function setLang(l){lang=l;document.documentElement.lang=l;try{localStorage.setItem('ns-lang',l)}catch(_){}
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=l==='ru'&&RU[k]!==undefined?RU[k]:EN[k]});
  document.getElementById('lgEn').setAttribute('aria-pressed',l==='en');document.getElementById('lgRu').setAttribute('aria-pressed',l==='ru');
- heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();drawRun();drawSmp();drawHookP();drawHookC();drawLab();drawEnergy();if(!rw.hidden)drawRw();if(typeof fit==='function'&&pins)fit();onScroll()}
+ heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();drawRun();drawSmp();drawHookP();drawHookC();drawLab();drawLabEnergy();drawEnergy();if(!rw.hidden)drawRw();if(typeof fit==='function'&&pins)fit();onScroll()}
 document.getElementById('lgEn').addEventListener('click',()=>setLang('en'));
 document.getElementById('lgRu').addEventListener('click',()=>setLang('ru'));
 
