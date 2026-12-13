@@ -316,29 +316,53 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .chart{display:flex;align-items:flex-end;gap:3px;height:180px;background:var(--deep);border-radius:20px;padding:14px}
 .chart i{flex:1;background:var(--c3);border-radius:4px 4px 0 0;min-height:4px;transition:height .4s}
 .why{font-size:14px;color:var(--mut);min-height:3.2em}
+.smp{min-height:200px;background:var(--deep);border-radius:20px;padding:14px;display:flex;align-items:center;justify-content:center}
+.smp .tubes{gap:8px;min-height:0}.smp .tube{width:clamp(30px,5vw,42px);cursor:default;gap:4px}
+.smp .ph{color:var(--mut);font-size:15px;text-align:center}
+.agrid{display:grid;gap:5px}
+.agrid span{width:clamp(26px,6vw,34px);aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.agrid .a{background:var(--c3);color:var(--deep);font:700 18px Inter,sans-serif;cursor:pointer;border:0;transition:transform .35s ease-in,opacity .35s}
+.agrid .a.d1{background:var(--c2)}.agrid .a.d2{background:var(--c4)}.agrid .a.d3{background:#8be28b}
+.agrid .e{background:#ffffff0a}
+.agrid .a.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.agrid .a.fly{opacity:0}
+.rw{position:fixed;inset:0;z-index:60;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px}
+.rw[hidden]{display:none}
+.rwbox{position:relative;width:min(380px,100%);background:var(--bg2);border-radius:32px;padding:30px 24px 22px;text-align:center;box-shadow:0 0 0 3px var(--c2),0 40px 80px -20px #000}
+.rwtag{position:absolute;top:14px;left:18px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
+.rwt{position:absolute;top:12px;right:16px;font:600 13px Inter,sans-serif;color:var(--mut);background:var(--deep);border-radius:999px;padding:3px 10px}
+.rwgift{font-size:64px;line-height:1;margin:10px 0 8px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.rwbox h3{font-size:28px;margin-bottom:10px}.rwbox p{color:var(--mut);margin:0 0 18px}
+.rwbox .btn{width:100%}
+.rwno{margin-top:10px;background:none;border:0;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer;padding:8px}
 @media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.stats{grid-template-columns:minmax(0,1fr);gap:8px}.stats div{flex-direction:row;align-items:center}.stats .note{min-height:0;font-size:15px}.stats b{font-size:26px}}
 </style>
 <section class="band" id="lv6" data-lv="6" data-name="Run the factory" data-ru="Запусти фабрику">
   <div class="wrap">
     <h2 data-i18n="mH">Run a tiny level factory in your browser.</h2>
-    <p class="lead" style="margin-top:14px" data-i18n="mLead">Pick a batch size and a difficulty curve. A real generator builds ball-sort levels, a real solver plays each one, and the factory throws out what fails.</p>
+    <p class="lead" style="margin-top:14px" data-i18n="mLead">Pick a batch size and a difficulty curve. A real generator builds levels for two different puzzle games, a real solver plays each one, and the factory throws out what fails.</p>
     <div class="sim">
       <div class="panel">
+        <div><label id="gL" data-i18n="gL">Game</label><div class="seg" role="group" aria-labelledby="gL" id="gSeg"><button aria-pressed="true" data-v="sort" data-i18n="gSort">Ball sort</button><button aria-pressed="false" data-v="arrows" data-i18n="gArr">Arrows</button><button aria-pressed="false" data-v="more" data-i18n="gMore">Your game 🔒</button></div></div>
         <div><label id="nL" data-i18n="nL">Levels to generate</label><div class="seg" role="group" aria-labelledby="nL" id="nSeg"><button aria-pressed="true" data-v="12">12</button><button aria-pressed="false" data-v="24">24</button><button aria-pressed="false" data-v="48">48</button></div></div>
         <div><label id="cL" data-i18n="cL">Difficulty curve</label><div class="seg" role="group" aria-labelledby="cL" id="cSeg"><button aria-pressed="true" data-v="saw" data-i18n="cvSaw">Saw: hard, easy, harder</button><button aria-pressed="false" data-v="ramp" data-i18n="cvRamp">Ramp</button><button aria-pressed="false" data-v="flat" data-i18n="cvFlat">Flat</button></div></div>
-        <button class="btn" id="runBtn" data-i18n="run">Run the factory</button>
-        <p class="note" data-i18n="mNote">Simplified ball-sort rules. Production pipelines are built per game, genre and engine.</p>
+        <button class="btn" id="runBtn">Run the factory</button>
+        <p class="note" data-i18n="mNote">Simplified rules for both games. Production pipelines are built per game, genre and engine.</p>
       </div>
       <div class="panel">
         <div class="belt" id="belt" aria-hidden="true"></div>
         <p class="why" id="why"></p>
         <div class="stats"><div><span class="note" data-i18n="stGen">Generated</span><b id="sGen">0</b></div><div class="g"><span class="note" data-i18n="stOk">Passed the solver</span><b id="sOk">0</b></div><div class="r"><span class="note" data-i18n="stNo">Rejected</span><b id="sNo">0</b></div></div>
         <div><label data-i18n="chartL">Difficulty of the shipped batch, in play order</label><div class="chart" id="chart"></div></div>
+        <div><label data-i18n="smpL">A level from the shipped batch</label><div class="smp" id="smp"></div><p class="note" id="smpNote" style="margin-top:8px"></p></div>
       </div>
     </div>
   </div>
 </section>
+<div class="rw" id="rw" hidden role="dialog" aria-modal="true" aria-labelledby="rwH"><div class="rwbox"><span class="rwtag" data-i18n="rwTag">Reward</span><span class="rwt">15:00</span><div class="rwgift" aria-hidden="true">🎁</div><h3 id="rwH" data-i18n="rwH">Unlock a third game</h3><p data-i18n="rwP">Watch one ad: a 15-minute call. We will sketch how the factory would work for your game.</p><a class="btn" id="rwGo" href="https://t.me/AleksZau_PM" target="_blank" rel="noopener" data-i18n="rwGo">▶ Watch the ad: 15 minutes</a><button class="rwno" id="rwNo" data-i18n="rwNo">No thanks</button></div></div>
 
 <style>
 #ideas{background:var(--deep)}
@@ -407,11 +431,11 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
 .adph.sk-blocks .ball{border-radius:5px;box-shadow:0 0 10px currentColor}
 .adph.sk-blocks .k0{background:#ff4fd8;color:#ff4fd8}.adph.sk-blocks .k1{background:#5ff2ff;color:#5ff2ff}.adph.sk-blocks .k2{background:#c8ff4f;color:#c8ff4f}.adph.sk-blocks .k3{background:#ffb84f;color:#ffb84f}
 .adctl{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
-.seg{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:var(--deep)}
-.seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--c2);color:var(--deep)}
-.seg.sk button[aria-pressed=true]{background:var(--ink)}
-@media(max-width:420px){.seg button{padding:0 11px;font-size:13px}}
+.aseg{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:var(--deep)}
+.aseg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
+.aseg button[aria-pressed=true]{background:var(--c2);color:var(--deep)}
+.aseg.sk button[aria-pressed=true]{background:var(--ink)}
+@media(max-width:420px){.aseg button{padding:0 11px;font-size:13px}}
 .adph~.note{display:none}.ads[data-m=watch] .note.nw,.ads[data-m=play] .note.np,.ads[data-m=fail] .note.nf{display:block}
 .ua{margin-top:18px;background:var(--c2);color:var(--deep);border-radius:24px;padding:18px 22px;font:600 19px var(--hd);max-width:62ch}
 .acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
@@ -428,9 +452,9 @@ nav.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify
     <p class="lead" style="margin-top:14px" data-i18n="aLead">Creatives wear out fast, and ads that don't look like the game bring players who leave on day one. The factory makes ads straight from the real game, so every test round gets fresh, honest creatives.</p>
     <p class="ua" data-i18n="aUA">We don't buy traffic. We feed your UA team and your publisher with honest creatives made from levels the bot has already checked.</p>
     <div class="ads" id="adsBox" data-m="watch">
-      <div><div class="adph" id="adph" data-m="watch" role="group" aria-label="Ad preview"><p class="hook hw" data-i18n="aHook">Can you sort it?</p><p class="hook hp" data-i18n="aHookP">Your turn. Sort it!</p><p class="hook hf" data-i18n="aHookF">Almost there…</p><div class="tubes" id="adTubes"></div><div class="inst" data-i18n="aInst">Install</div><div class="win w" data-i18n="aWin">Level complete!</div><div class="win l" data-i18n="aLose">No moves left!<small>Can you do better?</small></div></div>
-        <div class="adctl"><div class="seg" id="adMode" role="group" aria-label="Ad type"><button data-m="watch" aria-pressed="true" data-i18n="amW">Video</button><button data-m="play" aria-pressed="false" data-i18n="amP">Playable</button><button data-m="fail" aria-pressed="false" data-i18n="amF">Fail hook</button></div>
-        <div class="seg sk" id="adSkin" role="group" aria-label="Skin"><button data-s="balls" aria-pressed="true" data-i18n="asB">Balls</button><button data-s="nuts" aria-pressed="false" data-i18n="asN">Nuts</button><button data-s="blocks" aria-pressed="false" data-i18n="asK">Neon blocks</button></div></div>
+      <div><div class="adph" id="adph" data-m="watch" role="group" aria-label="Ad preview"><p class="hook hw" data-i18n="aHook">Can you sort it?</p><p class="hook hp" id="hookP">Beat the bot!</p><p class="hook hf" data-i18n="aHookF">Almost there…</p><div class="tubes" id="adTubes"></div><div class="inst" data-i18n="aInst">Install</div><div class="win w" data-i18n="aWin">Level complete!</div><div class="win l" data-i18n="aLose">No moves left!<small>Can you do better?</small></div></div>
+        <div class="adctl"><div class="aseg" id="adMode" role="group" aria-label="Ad type"><button data-m="watch" aria-pressed="true" data-i18n="amW">Video</button><button data-m="play" aria-pressed="false" data-i18n="amP">Playable</button><button data-m="fail" aria-pressed="false" data-i18n="amF">Fail hook</button></div>
+        <div class="aseg sk" id="adSkin" role="group" aria-label="Skin"><button data-s="balls" aria-pressed="true" data-i18n="asB">Balls</button><button data-s="nuts" aria-pressed="false" data-i18n="asN">Nuts</button><button data-s="blocks" aria-pressed="false" data-i18n="asK">Neon blocks</button></div></div>
         <p class="note nw" style="text-align:center;margin-top:12px" data-i18n="aNote">The bot plays a real generated level. The recording becomes the ad.</p><p class="note np" style="text-align:center;margin-top:12px" data-i18n="aNoteP">Tap a tube to move the top ball. The same level code ships as an HTML5 playable.</p><p class="note nf" style="text-align:center;margin-top:12px" data-i18n="aNoteF">The bot follows a real dead-end branch it found in this level. The level itself can be solved.</p></div>
       <div>
         <div class="acards" data-i18n="aCards">
@@ -505,7 +529,7 @@ footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14p
       <div class="offer" data-i18n="o1"><h3>Prototype factory pilot</h3><div class="big">8 weeks</div><p>to the first prototypes in your publisher's test.</p><ul><li>Test several ideas before you hire a studio</li><li>Discovery: genre, engine, publisher rules</li><li>Factory set up on your stack</li><li>Prototypes with bot-checked levels and gameplay creatives</li><li>Handover or keep it running with us</li></ul></div>
       <div class="offer" data-i18n="o2"><h3>Level factory for a live game</h3><div class="big">Monthly</div><p>a steady drop of new levels for your LiveOps calendar.</p><ul><li>Every level solved by the bot before delivery</li><li>Difficulty curve shaped to your retention targets</li><li>Event and seasonal level packs</li><li>Volume agreed per month</li></ul></div><div class="offer" data-i18n="o3"><h3>Ads from the game</h3><div class="big">Every round</div><p>gameplay videos and playables for your UA tests.</p><ul><li>Recorded from real levels played by the bot</li><li>HTML5 playables from the same level code</li><li>New variants for every test round</li><li>Packs per prototype or per month</li></ul></div>
     </div>
-    <div class="final"><div><p class="lead" data-i18n="fLead">15 minutes is enough to see if the factory fits your studio.</p><p class="note" style="margin-top:6px">Telegram @AleksZau_PM · aliaksei.zauyalau@gmail.com · +48 500 529 162</p></div><div class="cta"><a class="btn" href="https://t.me/AleksZau_PM" target="_blank" rel="noopener" data-i18n="ctaTg">Book a call on Telegram</a><button class="btn alt" id="copyMail" data-i18n="copy">Copy email</button></div></div>
+    <div class="final"><div><p class="lead" data-i18n="fLead">15 minutes is enough to see if the factory fits your studio.</p><p class="note" style="margin-top:6px">Telegram @AleksZau_PM · aliaksei.zauyalau@gmail.com · +48 500 529 162</p></div><div class="cta"><a class="btn" href="https://t.me/AleksZau_PM" target="_blank" rel="noopener" data-i18n="ctaTg">Book a 15-minute call</a><button class="btn alt" id="copyMail" data-i18n="copy">Copy email</button></div></div>
   </div>
 </section>
 <footer><span>© 2026 Northstar</span><span data-i18n="foot">This page, including the puzzle solver, was built with AI agents.</span></footer>
@@ -514,8 +538,9 @@ footer{background:#1d0b06;color:#f3d8cf;padding:24px max(5vw,16px);font-size:14p
 {
 const RU={
 lvl:'Уровень',navCta:'Созвониться',h1:'Механика — это неделя. Уровни — это годы.',
+gL:'Игра',gSort:'Ball sort',gArr:'Стрелки',gMore:'Ваша игра 🔒',smpL:'Уровень из отгруженной партии',rwTag:'Награда',rwH:'Откройте третью игру',rwP:'Посмотрите одну рекламу: созвон на 15 минут. Набросаем, как фабрика будет работать на вашей игре.',rwGo:'▶ Смотреть рекламу: 15 минут',rwNo:'Нет, спасибо',
 audInv:'Инвестору или паблишеру: проверить много идей до найма студии',audLive:'Студии с живой игрой: уровни и реклама каждый месяц',
-aLose:'Ходов больше нет!<small>Сможешь лучше?</small>',aHookP:'Твой ход. Разложи!',aHookF:'Почти получилось…',amW:'Видео',amP:'Playable',amF:'Фейл-хук',asB:'Шарики',asN:'Гайки',asK:'Неоновые блоки',
+aLose:'Ходов больше нет!<small>Сможешь лучше?</small>',aHookF:'Почти получилось…',amW:'Видео',amP:'Playable',amF:'Фейл-хук',asB:'Шарики',asN:'Гайки',asK:'Неоновые блоки',
 aNoteP:'Нажмите на колбу, чтобы переложить верхний шарик. Этот же код уровня уходит в рекламные сети как HTML5 playable.',aNoteF:'Бот идёт по настоящей тупиковой ветке, которую нашёл в этом уровне. Сам уровень решаемый.',
 aUA:'Мы не закупаем трафик. Мы даём вашему UA-отделу и паблишеру честные креативы из уровней, которые бот уже проверил.',
 heroLead:'Northstar строит AI-фабрику для мобильных пазл-студий. Она превращает идеи в прототипы для теста, кормит живые игры уровнями, которые проверил решатель, и делает рекламу из настоящей игры.',
@@ -529,7 +554,7 @@ skHand:'блокнот: где ломаются AI-пайплайны',skH:'Вы
 cH:'Не обёртка над чатом.',cLead:'Как устроена фабрика, узел за узлом.',
 cList:'<li><b>Сначала спецификация</b><span>Агент прожаривает идею вопросами и записывает правила, которые нельзя ломать: каждый уровень проходим, покупка не списывается дважды.</span></li><li><b>Один журнал, чистый контекст</b><span>Задачи живут в одном журнале, а не в двадцати чатах. Каждый агент начинает с чистого листа и оставляет след следующему.</span></li><li><b>Решатель уровней</b><span>Решатель проходит каждый уровень, доказывает, что его можно выиграть, и оценивает сложность.</span></li><li><b>Приёмка без доверия</b><span>Модель, которая написала код, никогда его не принимает. Проверяют критик из другой модели, тесты и агент на устройстве.</span></li><li><b>Учится на каждой ошибке</b><span>Каждый баг, который поймал человек, становится новым правилом, а evals следят, чтобы оно работало.</span></li>',
 gH:'Какой уровень сложнее? Доверься глазу, потом спроси решатель.',gLead:'Опытные дизайнеры постоянно ошибаются в оценке сложности. Решатель не гадает: он считает самую короткую победу и сколько позиций пришлось перебрать.',harder:'Этот сложнее',newPair:'Новая пара',
-mH:'Запусти мини-фабрику уровней прямо в браузере.',mLead:'Выбери размер партии и кривую сложности. Настоящий генератор строит уровни ball-sort, настоящий решатель проходит каждый, а фабрика выбрасывает брак.',nL:'Сколько уровней сгенерировать',cL:'Кривая сложности',cvSaw:'Пила: трудно, легко, труднее',cvRamp:'Плавный рост',cvFlat:'Ровная',run:'Запустить фабрику',mNote:'Упрощённые правила ball-sort. Боевые пайплайны собираются под игру, жанр и движок.',stGen:'Сгенерировано',stOk:'Прошли решатель',stNo:'Отбраковано',chartL:'Сложность готовой партии в порядке игры',
+mH:'Запусти мини-фабрику уровней прямо в браузере.',mLead:'Выбери размер партии и кривую сложности. Настоящий генератор строит уровни для двух разных пазлов, настоящий решатель проходит каждый, а фабрика выбрасывает брак.',nL:'Сколько уровней сгенерировать',cL:'Кривая сложности',cvSaw:'Пила: трудно, легко, труднее',cvRamp:'Плавный рост',cvFlat:'Ровная',run:'Запустить фабрику',mNote:'Упрощённые правила для обеих игр. Боевые пайплайны собираются под игру, жанр и движок.',stGen:'Сгенерировано',stOk:'Прошли решатель',stNo:'Отбраковано',chartL:'Сложность готовой партии в порядке игры',
 kH:'Сеньоры. Предсказуемые сроки.',kLead:'Каждый пилот идёт по открытой доске потока. На каждой карточке прогноз по реальному времени цикла, поэтому вы знаете, когда первый билд дойдёт до паблишера, а не просто что он «в работе».',kNote:'Пример доски пилота.',k1:'Discovery',k2:'Сборка',k3:'Проверка',k4:'Готово',
 tH:'Команда сеньоров с опытом 15+ лет в разработке и AI.',r1:'Инженерия',r2:'AI-инженерия',r3:'Delivery и продукт',y15:'15+ лет',y10:'10 лет',p1:'В продакшн-разработке. Отвечает за архитектуру фабрики, стандарты игрового кода и сборку.',p2:'В Python, из них два года выпускает AI-продукты. Отвечает за агентов, решатель и evals.',p3:'Выпуска IT-продуктов, из них пять в iGaming. 30+ проектов от начала до конца, e-commerce Чёрная пятница на $8M за три дня.',bench:'За основной командой — инженеры, которые уже выпускали продукты вместе с нами. Команда растёт вместе с вашим роадмапом.',
 oH:'Уровень пройден. Выбирайте следующий.',
@@ -541,7 +566,7 @@ aH:'Деньги уходят на трафик. Ваш уровень — уж�
 aCards:'<div class="acard"><b>Видео из геймплея</b>Бот проходит уровень, запись становится рекламой. Никакого фейкового геймплея.</div><div class="acard"><b>Playable-реклама</b>Тот же код уровня уходит в рекламные сети как HTML5 playable.</div><div class="acard"><b>Фейл-хуки из тупиков</b>Решатель знает все способы застрять. Бот разыгрывает один из них, и зрителю хочется попробовать самому.</div><div class="acard"><b>Новый скин в один клик</b>Тот же проверенный уровень в виде шариков, гаек или неоновых блоков. Каждый раунд тестов получает новый вид.</div>',
 fa1:'за установку пазла в Северной Америке',fa2:'больше креативов в пазлах за месяц при меньшем числе объявлений',aSrc:'Источник: AppGrowing, тренды UA и креативов в играх 2026.',
 o3:'<h3>Реклама из игры</h3><div class="big">Каждый раунд</div><p>видео из геймплея и playable-реклама для ваших UA-тестов.</p><ul><li>Записаны с настоящих уровней, которые прошёл бот</li><li>HTML5 playable из того же кода уровня</li><li>Новые варианты на каждый раунд тестов</li><li>Пакеты на прототип или помесячно</li></ul>',
-ctaTg:'Договориться о созвоне в Telegram',fLead:'15 минут хватит, чтобы понять, подходит ли фабрика вашей студии.',copy:'Скопировать почту',foot:'Этот сайт, включая решатель пазла, сделан с AI-агентами.'};
+ctaTg:'Созвониться на 15 минут',fLead:'15 минут хватит, чтобы понять, подходит ли фабрика вашей студии.',copy:'Скопировать почту',foot:'Этот сайт, включая решатель пазла, сделан с AI-агентами.'};
 const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>{EN[el.dataset.i18n]=el.innerHTML});
 let lang='en';try{lang=localStorage.getItem('ns-lang')||(navigator.language||'').slice(0,2)==='ru'&&'ru'||'en'}catch(_){}
 const L=(en,ru)=>lang==='ru'?ru:en;
@@ -651,22 +676,50 @@ newPair();
 const seg=id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});return()=>el.querySelector('[aria-pressed=true]').dataset.v};
 const getN=seg('nSeg'),getC=seg('cSeg');
 const belt=document.getElementById('belt'),why=document.getElementById('why'),chart=document.getElementById('chart');let running=false,whyState={k:'idle'};
-const REASON={solvedAlready:['already solved','уже решён'],dup:['duplicate','дубликат'],budget:['not proven within the search budget','не доказан в пределах бюджета поиска'],unsolvable:['cannot be beaten','нельзя пройти'],easy:['too easy','слишком лёгкий']};
-function drawWhy(){const s=whyState;why.textContent=s.k==='idle'?L('Press Run to start the belt.','Нажми «Запустить», чтобы пошла лента.'):s.k==='no'?L(`Level ${s.i} rejected: ${REASON[s.r][0]}.`,`Уровень ${s.i} отбракован: ${REASON[s.r][1]}.`):s.k==='ok'?L(`Level ${s.i} passed: shortest win ${s.m} moves.`,`Уровень ${s.i} прошёл: самая короткая победа ${s.m} ходов.`):s.curve==='flat'?L(`Shipped ${s.n} levels of almost the same difficulty. This is what dull feels like.`,`Отгружено ${s.n} уровней почти одинаковой сложности. Вот так выглядит скука.`):L(`Shipped ${s.n} levels, ordered as a ${s.curve==='saw'?'saw: a few harder levels, then a breather':'steady ramp'}.`,`Отгружено ${s.n} уровней, выстроены ${s.curve==='saw'?'пилой: несколько посложнее, потом передышка':'плавным ростом'}.`)}
+const REASON={solvedAlready:['already solved','уже решён'],dup:['duplicate','дубликат'],budget:['not proven within the search budget','не доказан в пределах бюджета поиска'],unsolvable:['cannot be beaten','нельзя пройти'],easy:['too easy','слишком лёгкий'],loop:['arrows block each other in a loop','стрелки блокируют друг друга по кругу']};
+const GNAME={sort:['Ball sort','Ball sort'],arrows:['Arrows','Стрелки']};
+function drawWhy(){const s=whyState;why.textContent=s.k==='idle'?L('Press Run to start the belt.','Нажми «Запустить», чтобы пошла лента.'):s.k==='no'?L(`Level ${s.i} rejected: ${REASON[s.r][0]}.`,`Уровень ${s.i} отбракован: ${REASON[s.r][1]}.`):s.k==='ok'?(s.g==='arrows'?L(`Level ${s.i} passed: ${s.n} arrows, cleared in ${s.m} rounds.`,`Уровень ${s.i} прошёл: ${s.n} стрелок, решается за ${s.m} раундов.`):L(`Level ${s.i} passed: shortest win ${s.m} moves.`,`Уровень ${s.i} прошёл: самая короткая победа ${s.m} ходов.`)):s.curve==='flat'?L(`Shipped ${s.n} levels of almost the same difficulty. This is what dull feels like.`,`Отгружено ${s.n} уровней почти одинаковой сложности. Вот так выглядит скука.`):L(`Shipped ${s.n} levels, ordered as a ${s.curve==='saw'?'saw: a few harder levels, then a breather':'steady ramp'}.`,`Отгружено ${s.n} уровней, выстроены ${s.curve==='saw'?'пилой: несколько посложнее, потом передышка':'плавным ростом'}.`)}
 function shape(ok,curve){const s=ok.slice().sort((a,b)=>a-b);if(curve==='ramp')return s;if(curve==='flat'){const m=s[Math.floor(s.length/2)];return s.filter(v=>Math.abs(v-m)<2.5)}const out=[];for(let i=0;i<s.length;i+=5){const c=s.slice(i,i+5);out.push(...c.slice(1),c[0])}return out}
-document.getElementById('runBtn').addEventListener('click',()=>{if(running)return;running=true;belt.innerHTML='';belt.classList.add('run');chart.innerHTML='';const n=+getN(),curve=getC(),r=rng(Math.floor(Math.random()*1e6)),seen=new Set(),ok=[];let i=0,no=0;
+/* arrows: tap an arrow, it flies out if nothing blocks its way */
+const AW=5,AH=6,ADX=[0,1,0,-1],ADY=[-1,0,1,0],ACH=['↑','→','↓','←'];
+function agen(r){const g=[];for(let y=0;y<AH;y++)for(let x=0;x<AW;x++){if(r()>=.75){g.push(-1);continue}let d;if(r()<.8){const dist=[y,AW-1-x,AH-1-y,x],m=Math.min(...dist),c=[0,1,2,3].filter(k=>dist[k]===m);d=c[Math.floor(r()*c.length)]}else d=Math.floor(r()*4);g.push(d)}return g}
+function afree(g,i){const d=g[i];let x=i%AW,y=(i/AW)|0;for(;;){x+=ADX[d];y+=ADY[d];if(x<0||y<0||x>=AW||y>=AH)return true;if(g[y*AW+x]>=0)return false}}
+function asolve(g){g=g.slice();const n=g.filter(v=>v>=0).length;let left=n,rounds=0;while(left){const fr=[];for(let i=0;i<g.length;i++)if(g[i]>=0&&afree(g,i))fr.push(i);if(!fr.length)return{fail:'loop',n};fr.forEach(i=>g[i]=-1);left-=fr.length;rounds++}return{rounds,n}}
+/* sample from the batch */
+const smp=document.getElementById('smp'),smpNote=document.getElementById('smpNote');let smpState=null;
+function drawSmp(){if(!smpState){smp.innerHTML=`<p class="ph">${L('Run the factory to see a level.','Запусти фабрику, чтобы увидеть уровень.')}</p>`;smpNote.textContent='';return}
+ if(smpState.g==='sort'){smp.innerHTML=`<div class="tubes">${tubesHTML(smpState.t,smpState.cap)}</div>`;smp.querySelectorAll('.tube').forEach(b=>b.tabIndex=-1)}
+ else{const g=smpState.a;smp.innerHTML=g.every(v=>v<0)?`<p class="ph" style="font:600 26px var(--hd);color:var(--c2)">${L('Cleared!','Пройдено!')}</p>`:`<div class="agrid" style="grid-template-columns:repeat(${AW},auto)">${g.map((d,i)=>d<0?'<span class="e"></span>':`<button class="a d${d}" data-i="${i}" aria-label="Arrow">${ACH[d]}</button>`).join('')}</div>`}
+ drawSmpNote()}
+function drawSmpNote(){if(!smpState)return;smpNote.textContent=smpState.g==='sort'?L('The hardest level in the batch. You can play this mechanic at the top of the page.','Самый сложный уровень партии. Сыграть в эту механику можно наверху страницы.'):L('Your turn: tap an arrow. It flies out if nothing is in its way.','Ваш ход: нажмите на стрелку. Она улетит, если путь свободен.')}
+smp.addEventListener('click',e=>{const b=e.target.closest('.a');if(!b||!smpState||smpState.g!=='arrows')return;const i=+b.dataset.i,g=smpState.a;
+ if(!afree(g,i)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
+ const d=g[i];g[i]=-1;b.style.transform=`translate(${ADX[d]*260}px,${ADY[d]*260}px)`;b.classList.add('fly');setTimeout(()=>{if(g.every(v=>v<0))drawSmp();else{b.outerHTML='<span class="e"></span>'}},350)});
+/* game picker, run button and the reward offer */
+const gSeg=document.getElementById('gSeg'),runBtn=document.getElementById('runBtn'),rw=document.getElementById('rw');let game='sort',runs=0,offered=false,rwBack=null;
+const setGame=g=>{game=g;gSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===g))};
+function openRw(){rwBack=document.activeElement;rw.hidden=false;document.getElementById('rwGo').focus()}
+function closeRw(){rw.hidden=true;offered=true;drawRun();if(rwBack)rwBack.focus()}
+document.getElementById('rwNo').addEventListener('click',closeRw);document.getElementById('rwGo').addEventListener('click',()=>setTimeout(closeRw,300));
+rw.addEventListener('click',e=>{if(e.target===rw)closeRw()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!rw.hidden)closeRw()});
+gSeg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||running)return;if(b.dataset.v==='more'){openRw();return}setGame(b.dataset.v);drawRun()});
+function drawRun(){runBtn.textContent=runs===1&&game==='arrows'?L('Run the next game: Arrows','Запустить следующую игру: Стрелки'):runs>=2&&!offered?L('Unlock a third game 🎁','Открыть третью игру 🎁'):L('Run the factory','Запустить фабрику')}
+runBtn.addEventListener('click',()=>{if(running)return;if(runs>=2&&!offered){openRw();return}running=true;belt.innerHTML='';belt.classList.add('run');chart.innerHTML='';const g=game,n=+getN(),curve=getC(),r=rng(Math.floor(Math.random()*1e6)),seen=new Set(),ok=[];let i=0,no=0,best=null;
  const set=(id,v)=>document.getElementById(id).textContent=v;set('sGen',0);set('sOk',0);set('sNo',0);
- const tick=()=>{if(i>=n){running=false;belt.classList.remove('run');const sh=shape(ok,curve),mx=Math.max(...sh,1);chart.innerHTML=sh.map(v=>`<i style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('');whyState={k:'done',n:sh.length,curve};drawWhy();return}
-  const four=r()<.35,t=four?gen(r,4,3,2):gen(r,3,CAP,2),cp=four?3:CAP,k=key(t);let res,reason='';
-  if(solved(t,cp))reason='solvedAlready';else if(seen.has(k))reason='dup';else{seen.add(k);res=solve(t,cp,25000);if(!res.path)reason=res.fail;else if(res.path.length<6)reason='easy'}
-  i++;const card=document.createElement('div');card.className='lv '+(reason?'no':'ok');card.textContent='#'+i;card.style.left='-70px';belt.appendChild(card);requestAnimationFrame(()=>requestAnimationFrame(()=>card.style.left=(belt.clientWidth+10)+'px'));setTimeout(()=>card.remove(),2600);
-  if(reason){no++;whyState={k:'no',i,r:reason}}else{ok.push(score(res));whyState={k:'ok',i,m:res.path.length};const mx=Math.max(...ok,1);chart.innerHTML=ok.map(v=>`<i style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('')}drawWhy();
+ const tick=()=>{if(i>=n){running=false;belt.classList.remove('run');const sh=shape(ok,curve),mx=Math.max(...sh,1);chart.innerHTML=sh.map(v=>`<i style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('');whyState={k:'done',n:sh.length,curve};drawWhy();
+   smpState=best?(g==='sort'?{g,t:best.t,cap:best.cap}:{g,a:best.a.slice()}):null;drawSmp();runs++;if(runs===1&&g==='sort')setGame('arrows');drawRun();return}
+  let reason='',res,sc=0,item;
+  if(g==='sort'){const four=r()<.35,t=four?gen(r,4,3,2):gen(r,3,CAP,2),cp=four?3:CAP,k=key(t);if(solved(t,cp))reason='solvedAlready';else if(seen.has(k))reason='dup';else{seen.add(k);res=solve(t,cp,25000);if(!res.path)reason=res.fail;else if(res.path.length<6)reason='easy';else{sc=score(res);item={t,cap:cp}}}}
+  else{const a=agen(r),k=a.join(',');if(seen.has(k))reason='dup';else{seen.add(k);res=asolve(a);if(res.fail)reason=res.fail;else if(res.rounds<3)reason='easy';else{sc=res.rounds+Math.log2(res.n);item={a}}}}
+  i++;const card=document.createElement('div');card.className='lv '+(reason?'no':'ok');card.textContent=(g==='arrows'?'↗':'')+'#'+i;card.style.left='-70px';belt.appendChild(card);requestAnimationFrame(()=>requestAnimationFrame(()=>card.style.left=(belt.clientWidth+10)+'px'));setTimeout(()=>card.remove(),2600);
+  if(reason){no++;whyState={k:'no',i,r:reason}}else{ok.push(sc);if(!best||sc>best.sc)best={sc,...item};whyState=g==='arrows'?{k:'ok',g,i,n:res.n,m:res.rounds}:{k:'ok',g,i,m:res.path.length};const mx=Math.max(...ok,1);chart.innerHTML=ok.map(v=>`<i style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('')}drawWhy();
   set('sGen',i);set('sOk',ok.length);set('sNo',no);setTimeout(tick,220)};
  tick()});
+drawRun();drawSmp();
 
 /* ideas funnel + playable ad */
 const ideasEl=document.getElementById('ideas'),adph=document.getElementById('adph'),adTubes=document.getElementById('adTubes');
-const ar=rng(77),fr=rng(5);let adOn=false,adRun=0,adWas=false,adMode='watch',adT=null,adSel=-1;
+const ar=rng(77),fr=rng(5);let adBotN=0;const hookP=document.getElementById('hookP');const drawHookP=()=>{hookP.textContent=adBotN?L(`Beat the bot: ${adBotN} moves`,`Обгони бота: ${adBotN} ходов`):L('Beat the bot!','Обгони бота!')};let adOn=false,adRun=0,adWas=false,adMode='watch',adT=null,adSel=-1;
 const adsBox=document.getElementById('adsBox');
 function anyMove(t,cap){for(let a=0;a<t.length;a++){if(!t[a].length||isDone(t[a],cap))continue;const mono=t[a].every(v=>v===t[a][0]);for(let b=0;b<t.length;b++){if(!legal(t,cap,a,b))continue;if(!t[b].length&&mono)continue;return true}}return false}
 const deProg=(t,cap)=>t.reduce((s,x)=>{let k=0;while(k<x.length&&x[k]===x[0])k++;return s+(k>1?k:0)+(isDone(x,cap)?2:0)},0);
@@ -679,7 +732,7 @@ const adHTML=(t,sel=-1)=>t.map((x,i)=>`<button class="tube${i===sel?' sel':''}${
 const adDraw=()=>{adTubes.innerHTML=adHTML(adT,adSel)};
 function adStart(){const id=++adRun;adph.classList.remove('won','lost');adSel=-1;
  const alive=()=>id===adRun&&adOn;
- if(adMode==='play'){adT=goodLevel(ar).t;adDraw();return}
+ if(adMode==='play'){const lv=goodLevel(ar);adT=lv.t;adBotN=lv.s.path.length;drawHookP();adDraw();return}
  const lv=adMode==='fail'?hookLevel():goodLevel(ar),path=adMode==='fail'?lv.path:lv.s.path;adT=lv.t;adDraw();let k=0;
  const step=()=>{if(!alive())return;if(k>=path.length){adph.classList.add(adMode==='fail'?'lost':'won');setTimeout(()=>{if(alive())adStart()},adMode==='fail'?2600:1600);return}adT=apply(adT,path[k++]);adDraw();setTimeout(step,adMode==='fail'?520:420)};setTimeout(step,800)}
 adTubes.addEventListener('click',e=>{if(adMode!=='play'||adph.classList.contains('won')||adph.classList.contains('lost'))return;const b=e.target.closest('.tube');if(!b)return;const i=+b.dataset.i;
@@ -706,7 +759,7 @@ const secs=[...document.querySelectorAll('[data-lv]')],hudN=document.getElementB
 function setLang(l){lang=l;document.documentElement.lang=l;try{localStorage.setItem('ns-lang',l)}catch(_){}
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=l==='ru'&&RU[k]!==undefined?RU[k]:EN[k]});
  document.getElementById('lgEn').setAttribute('aria-pressed',l==='en');document.getElementById('lgRu').setAttribute('aria-pressed',l==='ru');
- heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();if(typeof fit==='function'&&pins)fit();onScroll()}
+ heroMsg();drawEv();drawTabs();drawList();if(trap>=0)setTrap(trap);drawCore();drawStats();drawScore();drawWhy();drawCards();drawRun();drawSmp();drawHookP();if(typeof fit==='function'&&pins)fit();onScroll()}
 document.getElementById('lgEn').addEventListener('click',()=>setLang('en'));
 document.getElementById('lgRu').addEventListener('click',()=>setLang('ru'));
 

@@ -11,7 +11,7 @@ The whole site is one file, `index.html`, with no build step and no dependencies
 - "Which level is harder?": two generated levels, scored by the solver
 - Ideas, not teams: a test funnel for publishers and investors looking for new games
 - Ads from the game: an ad preview with three modes (gameplay video, a playable you can tap, and a fail hook the bot plays from a real dead end) and three skins
-- A small level factory: a real generator and solver build a batch, reject unbeatable, duplicate or too-easy levels and chart the difficulty curve
+- A small level factory for two games, Ball sort and Arrows: a real generator and solver build a batch, reject unbeatable, duplicate or too-easy levels, chart the difficulty curve and show a level from the batch (Arrows levels can be played)
 - English and Russian, switchable in the header
 
 ## Run locally
